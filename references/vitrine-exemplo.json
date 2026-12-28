@@ -1,0 +1,52 @@
+{
+ "nome": "Joias Exemplo",
+ "cor": "#A3122A",
+ "marca_dagua": {"texto": "SUA MARCA", "linha": "PRÉVIA · NÃO AUTORIZADO PARA POSTAGEM"},
+ "campos": {
+  "titulo": "Joias Exemplo · vitrine",
+  "fotos": ["media/f05.jpg", "media/f07.jpg", "media/f09.jpg", "media/f10.jpg", "media/f06.jpg", "media/f04.jpg", "media/f11.jpg"],
+
+  "local_nome": "JOIAS EXEMPLO",
+  "local_sub": "Shopping Exemplo · UF",
+  "selo": "Natal 2026",
+  "mascara_palavra": "PRESENTE",
+  "mascara_foto": "media/f05.jpg",
+  "foto_abertura": "media/f04.jpg",
+  "frase_abertura": "de Natal, sem errar.",
+
+  "vit1_foto": "media/f04.jpg", "vit1_nome": "Conjunto",
+  "vit2_foto": "media/f05.jpg", "vit2_nome": "Colar e brincos",
+  "vit3_foto": "media/f06.jpg", "vit3_nome": "Pulseira",
+  "vit4_foto": "media/f07.jpg", "vit4_nome": "Pingente",
+  "frase_vitrine": "Brilho pra *ela*",
+
+  "midia_meio": "media/v08.mp4",
+  "meio_l1": "E pra ele",
+  "meio_l2": "também",
+
+  "foto_detalhe": "media/f09.jpg",
+  "lupa_alvo": [[170, 1290], [318, 1190]],
+  "foto_objeto": "media/f10.jpg",
+  "objeto": "aliancas",
+  "objeto_cor": "#e6e7ea",
+  "frase_destaque": "Alianças *de* *prata*",
+
+  "foto_info": "media/f11.jpg",
+  "faixa1": "Atacado e varejo",
+  "faixa2": "Shopping Exemplo · 1º andar",
+  "faixa3": "Das 10h às 22h",
+  "frase_info": "Vem *escolher*",
+
+  "frase_cta": "Garanta *o presente*",
+  "whatsapp": "(00) 00000-0000",
+  "handle": "@joiasexemplo",
+  "assin_nome": "JOIAS EXEMPLO",
+  "assin_sub": "SHOPPING EXEMPLO · UF",
+  "chat_nome": "Joias Exemplo",
+  "foto_avatar": "ig/perfil.jpg",
+  "msg1": "Oi! Vi o vídeo de vocês",
+  "msg2": "Esse colar ainda tem?",
+  "msg3": "Oi! Tem sim",
+  "msg4": "Vem ver de perto aqui na loja!"
+ }
+}

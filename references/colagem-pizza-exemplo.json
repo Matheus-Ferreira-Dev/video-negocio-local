@@ -1,0 +1,221 @@
+{
+ "nome": "Pizzaria Exemplo",
+ "cliente": "Pizzaria Exemplo",
+ "handle": "@pizzariaexemplo",
+ "local": "Seu Bairro · Sua Cidade",
+ "whatsapp": "(00) 00000-0000",
+ "logo": "fotos/logo.png",
+ "cores": {
+  "marca": "#dc1f26",
+  "destaque": "#ffb21c"
+ },
+ "veiculo": "moto",
+ "gancho": [
+  [
+   "BATEU",
+   "FOME?"
+  ],
+  [
+   "PIZZARIA",
+   "NELA!"
+  ]
+ ],
+ "cartazes": [
+  [
+   "BORA?"
+  ],
+  [
+   "EU QUERO",
+   "UMA!"
+  ],
+  [
+   "HOJE TEM",
+   "PIZZA"
+  ],
+  [
+   "MEIA",
+   "A MEIA"
+  ],
+  [
+   "CADÊ A",
+   "MINHA?"
+  ]
+ ],
+ "faixa_aviao": "SOMENTE DELIVERY · PIZZARIA EXEMPLO",
+ "heroi": {
+  "foto": "fotos/pizza.png",
+  "fatias": {
+   "centro": [
+    0.5,
+    0.475
+   ],
+   "cortes": [
+    [
+     0.62,
+     0.03
+    ],
+    [
+     0.89,
+     0.225
+    ],
+    [
+     0.99,
+     0.575
+    ],
+    [
+     0.725,
+     0.965
+    ],
+    [
+     0.275,
+     0.92
+    ],
+    [
+     0.0,
+     0.545
+    ],
+    [
+     0.04,
+     0.21
+    ],
+    [
+     0.295,
+     0.0
+    ]
+   ]
+  },
+  "etiquetas": [
+   {
+    "txt": "AZEITONA",
+    "x": 235,
+    "y": -430,
+    "alvo": [
+     292,
+     -267
+    ]
+   },
+   {
+    "txt": "PIMENTÃO",
+    "x": 850,
+    "y": -330,
+    "alvo": [
+     900,
+     -140
+    ],
+    "cor": "am"
+   },
+   {
+    "txt": "TOMATE",
+    "x": 170,
+    "y": 330,
+    "alvo": [
+     194,
+     -59
+    ],
+    "cor": "rd"
+   },
+   {
+    "txt": "QUEIJO",
+    "x": 850,
+    "y": 400,
+    "alvo": [
+     559,
+     249
+    ]
+   }
+  ]
+ },
+ "frente": [
+  "tomate",
+  "f0",
+  "f1"
+ ],
+ "desfile": [
+  {
+   "foto": "fotos/carne.png",
+   "palavra": "CARNE",
+   "w": 760
+  },
+  {
+   "foto": "fotos/lombo.png",
+   "palavra": "LOMBO",
+   "w": 690
+  },
+  {
+   "foto": "fotos/frango.png",
+   "palavra": "FRANGO",
+   "w": 780
+  }
+ ],
+ "entrega": [
+  "SAIU",
+  "DO FORNO,",
+  "TÁ INDO",
+  "AÍ."
+ ],
+ "torcida": [
+  "É A MINHA!",
+  "VEM, PIZZA!",
+  "CHEGOU!"
+ ],
+ "combo_titulo": "QUAL É A TUA?",
+ "combo": [
+  {
+   "foto": "fotos/queijo.png",
+   "x": 325,
+   "y": 800,
+   "w": 720,
+   "r": -0.04
+  },
+  {
+   "foto": "fotos/cheddar.png",
+   "x": 765,
+   "y": 1385,
+   "w": 740,
+   "r": -0.03
+  },
+  {
+   "foto": "fotos/meia.png",
+   "x": 775,
+   "y": 1085,
+   "w": 720,
+   "r": 0.03
+  }
+ ],
+ "combo_etiquetas": [
+  {
+   "txt": "SÓ QUEIJO",
+   "x": 225,
+   "y": 560,
+   "alvo": [
+    300,
+    720
+   ]
+  },
+  {
+   "txt": "MEIA A MEIA",
+   "x": 790,
+   "y": 820,
+   "alvo": [
+    840,
+    985
+   ],
+   "cor": "am"
+  },
+  {
+   "txt": "CHEDDAR + MILHO",
+   "x": 255,
+   "y": 1290,
+   "alvo": [
+    600,
+    1375
+   ],
+   "cor": "rd"
+  }
+ ],
+ "cta": "PEDE A TUA!",
+ "loop": [
+  "E AÍ,",
+  "JÁ PEDIU?"
+ ]
+}

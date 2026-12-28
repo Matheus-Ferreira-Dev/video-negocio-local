@@ -1,0 +1,53 @@
+{
+ "nome": "Flores Exemplo",
+ "cliente": "Flores Exemplo",
+ "tema": "natal",
+ "cores": {"fundo": "#1E0809", "marca": "#6E1420", "claro": "#FFF4E2", "destaque": "#F6B93B", "acao": "#A3192C"},
+ "marca_dagua": {"texto": "SUA MARCA", "linha": "PRÉVIA · NÃO AUTORIZADO PARA POSTAGEM"},
+ "campos": {
+  "fotos": ["media/buque-rosa.jpg", "media/girassois.jpg", "media/buque-mao2.jpg", "media/rosa.jpg", "media/campo.jpg", "media/loja.jpg", "media/buque-formatura.jpg", "media/cestas.jpg"],
+  "logo": "media/logo.png",
+  "local": "Seu Bairro · UF",
+  "selo": "Especial de Natal",
+  "categorias": "Flores • Cestas • Presentes",
+
+  "foto_heroi": "media/buque-rosa.jpg",
+  "post1_foto": "media/buque-rosa.jpg",
+  "post2_foto": "media/girassois.jpg",
+  "foco_heroi": "50% 85%", "foco_post1": "50% 85%", "foco_post2": "50% 60%",
+  "avatar": "media/avatar.jpg",
+  "handle": "@floresexemplo",
+  "legenda1": "Buquê rosa e branco, do jeitinho que ela gosta 🌷",
+  "legenda2": "Girassóis pra deixar o Natal mais alegre 🌻",
+  "frase_post1": "Flores pra *agradecer*",
+  "frase_post2": "Girassóis pra *alegrar*",
+
+  "notif_titulo": "Mensagem nova",
+  "msg_cliente": "Dá pra entregar hoje?",
+  "msg_loja": "Pedindo até as 17h, sim! 🌷",
+
+  "bilhete_rotulo": "Cartãozinho",
+  "bilhete": "Feliz Natal, mãe!\nHoje é só pra *te ver sorrir*.",
+  "bilhete_chip": "Cartãozinho grátis · vai junto",
+
+  "mk_video": {"src": "ig/bastidor.mp4", "ini": 17.6},
+  "frase_mk": "Você pede,|a gente|*cuida*.",
+
+  "pergunta": "Quem fez|seu ano|*melhor*?",
+
+  "vitrine_titulo": "Neste Natal,|*presenteie*",
+  "produtos": [
+   {"foto": "media/buque-rosa.jpg", "nome": "Buquês", "foco": "50% 55%"},
+   {"foto": "media/girassois.jpg", "nome": "Girassóis", "foco": "50% 50%"},
+   {"foto": "media/cestas.jpg", "nome": "Cestas", "foco": "55% 60%"}
+  ],
+
+  "cta_titulo": "Peça o seu|*presente*",
+  "infos": ["Entrega hoje · pedidos até 17h", "Retirada grátis nas 2 lojas", "Pix ou cartão"],
+  "botao": "Pedir no WhatsApp",
+  "whatsapp": "(00) 00000-0000",
+  "rodape": "suafloricultura.com · @floresexemplo",
+  "assin_nome": "FLORES EXEMPLO",
+  "assin_sub": "SEU BAIRRO · UF"
+ }
+}

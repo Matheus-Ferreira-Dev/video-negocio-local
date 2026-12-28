@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+node_modules/
+package-lock.json
+renders/
+fonte/
+# casos reais e material de clientes ficam só na sua máquina
+references/casos/*
+!references/casos/LEIA-ME.md
+assets/templates/cartaz/clientes/*
+!assets/templates/cartaz/clientes/exemplo/

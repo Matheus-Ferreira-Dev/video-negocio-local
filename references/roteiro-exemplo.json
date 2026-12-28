@@ -1,0 +1,189 @@
+{
+ "nome": "Confeitaria Exemplo",
+ "marca": "Doce Exemplo",
+ "marca_sub": "confeitaria",
+ "handle": "@confeitariaexemplo",
+ "whatsapp": "(00) 00000-0000",
+ "cidade": "Sua Cidade",
+ "tema": "natal",
+ "cores": {
+  "c1": "#7CCFC0",
+  "c2": "#3B2219",
+  "c3": "#FBF4EC",
+  "ac": "#C0262D",
+  "ouro": "#D9B26A"
+ },
+ "dur": 30,
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "dur": 3,
+   "texto": [
+    "Encomenda de Natal",
+    "não se deixa pra",
+    "*última hora*"
+   ],
+   "midia": [
+    {
+     "src": "ig/video06.mp4",
+     "ini": 2.6
+    },
+    {
+     "src": "ig/foto02.webp",
+     "zoom": "in"
+    },
+    {
+     "src": "ig/foto07.jpg",
+     "zoom": "in"
+    }
+   ],
+   "selo": "Natal 2026"
+  },
+  {
+   "tipo": "produto",
+   "dur": 4,
+   "texto": "Bolo *fatiado* pra família toda",
+   "midia": [
+    {
+     "src": "ig/foto04.webp",
+     "zoom": "in"
+    },
+    {
+     "src": "ig/video06.mp4",
+     "ini": 0.2,
+     "foco": "50% 40%"
+    }
+   ],
+   "anotacoes": [
+    {
+     "x": 400,
+     "y": 660,
+     "texto": "camadas de recheio",
+     "de": 0.7,
+     "dur": 1.2,
+     "sobe": 250
+    }
+   ],
+   "lupa": {
+    "x": 400,
+    "y": 660,
+    "de": 0.5,
+    "dur": 1.4
+   }
+  },
+  {
+   "tipo": "produto",
+   "dur": 4,
+   "texto": "Bolo *festivo* pra mesa da ceia",
+   "midia": [
+    {
+     "src": "ig/foto02.webp",
+     "zoom": "in"
+    },
+    {
+     "src": "ig/foto03.webp",
+     "zoom": "out"
+    }
+   ],
+   "anotacoes": [
+    {
+     "x": 820,
+     "y": 560,
+     "texto": "morangos",
+     "lado": "esq",
+     "de": 1.2,
+     "dur": 2.2
+    }
+   ],
+   "curtida": {
+    "x": 640,
+    "y": 760,
+    "de": 2.0
+   }
+  },
+  {
+   "tipo": "produto",
+   "dur": 4,
+   "texto": "*Sobremesa* pra fechar a noite",
+   "midia": [
+    {
+     "src": "ig/foto07.jpg",
+     "zoom": "in"
+    },
+    {
+     "src": "ig/video06.mp4",
+     "ini": 2.4,
+     "foco": "50% 45%"
+    }
+   ],
+   "anotacoes": [],
+   "enquete": {
+    "pergunta": "Qual vai pra sua ceia?",
+    "opcoes": [
+     "Pudim",
+     "Bolo de chocolate"
+    ],
+    "de": 0.6,
+    "dur": 2.8,
+    "escolha": 0
+   }
+  },
+  {
+   "tipo": "urgencia",
+   "dur": 10,
+   "texto1": "Dezembro *lota* rápido",
+   "midia1": {
+    "src": "ig/video05.mp4",
+    "ini": 2
+   },
+   "texto2": "A ceia é dia *24*",
+   "texto3": "Garanta a sua antes que a *agenda feche*",
+   "fundo": "ig/foto04.webp",
+   "midia3": {
+    "src": "ig/video01.mp4",
+    "ini": 0,
+    "recorte": [
+     100,
+     820,
+     620,
+     460
+    ]
+   },
+   "notificacoes": [
+    "Ainda dá pra encomendar pra ceia?",
+    "Quero um bolo pro dia 24",
+    "Tem vaga pra encomenda de Natal?"
+   ],
+   "anotacoes3": [
+    {
+     "x": 450,
+     "y": 520,
+     "texto": "cobertura",
+     "de": 0.6,
+     "dur": 1.6,
+     "sobe": 110
+    }
+   ],
+   "ticket": {
+    "titulo": "Encomenda de Natal",
+    "linhas": [
+     "Bolo de chocolate",
+     "Para a ceia"
+    ],
+    "de": 1.2
+   }
+  },
+  {
+   "tipo": "cta",
+   "dur": 5,
+   "texto": "Garanta sua *encomenda*",
+   "botao": "Chamar no WhatsApp",
+   "fotos": [
+    "ig/foto02.webp",
+    "ig/foto07.jpg",
+    "ig/foto04.webp"
+   ],
+   "conversa": "Oi! Quero encomendar pra ceia"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "nome": "Burger Exemplo",
+ "cliente": "Burger Exemplo",
+ "handle": "@burgerexemplo",
+ "local": "Sua Cidade",
+ "whatsapp": "(00) 00000-0000",
+ "logo": "fotos/logo.png",
+ "cores": {"marca": "#e2180f", "destaque": "#ffb21c", "escuro": "#1c0f22", "claro": "#fff2d2"},
+ "veiculo": "moto",
+ "gancho": [["PENSOU", "BURGER?"], ["PENSOU", "EXEMPLO."]],
+ "cartazes": [["BORA?"], ["EU QUERO", "UM!"], ["FOME NÃO", "ESPERA"], ["HOJE É", "BURGER"], ["CADÊ O", "MEU?"]],
+ "faixa_aviao": "PEDE NO DELIVERY · EXEMPLO",
+ "heroi": {
+  "camadas": ["fotos/c0.png", "fotos/c1.png", "fotos/c2.png", "fotos/c3.png", "fotos/c4.png"], "borda": false,
+  "etiquetas": [
+   {"txt": "PÃO DOURADO", "x": 215, "y": -420, "alvo": [400, -385]},
+   {"txt": "ONION RINGS", "x": 855, "y": -215, "alvo": [735, -110], "cor": "am"},
+   {"txt": "QUEIJO", "x": 160, "y": 20, "alvo": [330, 12]},
+   {"txt": "CARNE + MOLHO", "x": 820, "y": 275, "alvo": [640, 165], "cor": "rd"}]
+ },
+ "monumento": {"foto": "fotos/mono.png", "borda": false},
+ "frente": ["f0", "f1", "tomate"],
+ "desfile_selo": "TEM",
+ "desfile": [
+  {"foto": "fotos/d0.png", "borda": false, "palavra": "CEBOLA", "w": 800},
+  {"foto": "fotos/d1.png", "borda": false, "palavra": "BACON", "w": 930},
+  {"foto": "fotos/d2.png", "borda": false, "palavra": "CHEDDAR", "w": 790}],
+ "entrega": ["SAIU", "DA CHAPA,", "TÁ INDO", "AÍ."],
+ "torcida": ["É O MEU!", "VEM, BURGER!", "CHEGOU!"],
+ "combo_titulo": "CHAMA A TURMA",
+ "combo": [
+  {"foto": "fotos/cb0.png", "borda": false, "x": 318, "y": 860, "w": 590, "r": -0.07},
+  {"foto": "fotos/cb1.png", "borda": false, "x": 265, "y": 1385, "w": 560, "r": -0.05},
+  {"foto": "fotos/cb2.png", "borda": false, "x": 850, "y": 1130, "w": 430, "r": 0.05}],
+ "combo_etiquetas": [
+  {"txt": "SALGADOS", "x": 240, "y": 1120, "alvo": [235, 930]},
+  {"txt": "CHURROS", "x": 500, "y": 640, "alvo": [345, 770], "cor": "am"},
+  {"txt": "BATATA + CHEDDAR", "x": 300, "y": 1490, "alvo": [330, 1330], "cor": "rd"}],
+ "cta": "PEDE O TEU!",
+ "botao": "Chama no WhatsApp",
+ "loop": ["E AÍ,", "DEU FOME?"]
+}

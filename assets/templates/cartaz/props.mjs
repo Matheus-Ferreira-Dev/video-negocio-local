@@ -1,0 +1,5 @@
+import fs from 'fs';import {abre,RAIZ} from './srv.mjs';
+const L=[['relogio-8','relogio',{h:8,m:0}],['relogio-2350','relogio',{h:11,m:50,cor:0x8a3b12}],['relogio-10','relogio',{h:10,m:10,cor:0x1f5fae}],['relogio-9','relogio',{h:9,m:0,cor:0xc81e1e}],['gelo','gelo'],['copo','copo'],['copo-roxo','copo',{cor:0x7a2bbf}],['copo-vazio','copo',{cor:0xffffff,gelo:false}],['taca','taca'],['presente','presente'],['presente-azul','presente',{cor:0x1f5fae,fita:0xffc20e}],
+['oculos-preto','oculos'],['oculos-vinho','oculos',{cor:0x8c1230,forma:'gato'}],['oculos-tartaruga','oculos',{cor:0x7a4018,forma:'redondo'}],['oculos-sol','oculos',{cor:0xd9a441,forma:'aviador',metal:true,lente:0x22160c,op:.86}],['oculos-sol2','oculos',{lente:0x0c0c10,op:.9}],['cabide','cabide'],['letras','letras'],['estrela','estrela']];
+const {p,url,fim}=await abre(1000,1000);await p.goto(url+'props.html');await p.waitForFunction('window.ok',null,{timeout:60000});
+const so=process.argv.slice(2);for(const [n,k,o] of L){if(so.length&&!so.includes(n))continue;fs.writeFileSync(`${RAIZ}/props/${n}.png`,Buffer.from((await p.evaluate(([k,o])=>faz(k,o),[k,o])).split(',')[1],'base64'))}await fim();

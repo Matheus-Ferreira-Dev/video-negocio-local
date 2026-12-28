@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" data-marca-dagua="on">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>{{titulo}}</title>
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:"Inter";src:url("fonts/inter-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Inter";src:url("fonts/inter-800.woff2") format("woff2");font-weight:800}
+:root{--vinho:#1E0A0E;--rubi:#A3122A;--ac:#C8102E;--creme:#FBF3EE;--ouro:#D8B26A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter",system-ui,sans-serif;color:#fff;background:var(--vinho)}
+.clip{position:absolute;inset:0}
+.cheia{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.fundo-vinho{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 38%,#5a1420 0%,#2a0b12 55%,#12060a 100%)}
+.ler{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.35) 0%,rgba(18,6,10,0) 25%,rgba(18,6,10,0) 50%,rgba(18,6,10,.8) 78%,rgba(18,6,10,.95) 100%)}
+.pf{font-family:"Inter",sans-serif;font-weight:800;letter-spacing:-.02em}
+.ch{display:inline-block}
+
+/* 1 · palavra-máscara */
+.selo{position:absolute;left:50%;top:1120px;padding:14px 26px;border-radius:40px;background:rgba(251,243,238,.94);color:var(--vinho);font-weight:800;font-size:30px;letter-spacing:.04em;opacity:0}
+.local{position:absolute;left:0;right:0;top:380px;text-align:center}
+.local b{display:block;font-family:"Inter",sans-serif;font-weight:800;font-size:88px;letter-spacing:.06em;color:#fff}
+.local i{display:block;width:0;height:3px;margin:18px auto;background:var(--ouro)}
+.local small{display:block;font-size:34px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--ouro)}
+.assin{position:absolute;left:50%;top:228px;padding:16px 34px 14px;border-radius:22px;text-align:center;white-space:nowrap;font-family:"Inter",sans-serif;font-weight:800;font-size:34px;letter-spacing:.16em;color:#fff;background:rgba(18,6,10,.72);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.assin small{font-family:"Inter";font-weight:700;font-size:22px;letter-spacing:.2em;color:var(--ouro);display:block;margin-top:6px}
+.mascara{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:178px;line-height:1;letter-spacing:-.02em;
+ background-image:linear-gradient(105deg,rgba(255,236,200,0) 38%,rgba(255,244,222,.95) 50%,rgba(255,236,200,0) 62%),url("{{mascara_foto}}");background-size:300% 100%,1500px auto;background-position:160% 0,50% 52%;-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:47% 55%;filter:brightness(1.45) saturate(1.25)}
+.mascara-borda{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:178px;line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:3px var(--ouro);filter:drop-shadow(0 0 18px rgba(214,170,90,.55));transform-origin:47% 55%}
+.mascara-sub{position:absolute;left:0;right:0;top:985px;text-align:center;font-family:"Inter",sans-serif;font-weight:700;font-size:64px;color:var(--creme)}
+/* 2 · vitrine suspensa */
+.trilho{position:absolute;left:0;top:0;height:1920px;width:3000px}
+.pend{position:absolute;top:0;width:560px;height:1300px;transform-origin:280px 0px}
+.pend .fio{position:absolute;left:279px;top:0;width:3px;height:330px;background:linear-gradient(180deg,rgba(216,178,106,0),var(--ouro))}
+.pend .gancho{position:absolute;left:266px;top:318px;width:30px;height:30px;border-radius:50%;border:5px solid var(--ouro)}
+.pend img{position:absolute;left:20px;top:344px;width:520px;height:690px;object-fit:cover;border-radius:26px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 6px rgba(251,243,238,.92)}
+.pend b{position:absolute;left:20px;right:20px;top:1060px;text-align:center;font-family:"Inter",sans-serif;font-weight:800;font-size:54px;color:var(--creme)}
+.pend small{display:block;font-family:"Inter";font-size:28px;letter-spacing:.3em;color:var(--ouro);margin-bottom:6px}
+.titulo{position:absolute;left:80px;top:1330px;font-size:112px;line-height:1.02}
+.titulo .d{color:var(--ouro);font-family:"Inter",sans-serif;font-weight:800}
+/* 3 · pra ele */
+.ele-l,.ele-r{position:absolute;left:0;right:0;font-family:"Inter",sans-serif;font-weight:800;font-size:132px;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.ele-l{top:1180px;padding-left:80px}
+.ele-r{top:1330px;text-align:right;padding-right:80px;color:var(--ouro)}
+.barra{position:absolute;left:80px;top:1150px;width:140px;height:8px;background:var(--ac);transform-origin:0 50%}
+.persiana{position:absolute;inset:0;display:flex}
+.persiana i{flex:1;height:100%;background:var(--vinho);transform-origin:50% 0%}
+/* 4 · alianças */
+.anel{position:absolute;left:150px;top:640px;width:640px;height:640px}
+.anel circle{fill:none;stroke:var(--ouro);stroke-width:5;stroke-dasharray:2200;stroke-dashoffset:2200}
+.letras{position:absolute;left:80px;right:60px;top:1320px;font-size:108px;line-height:1.02}
+.letras .d{color:var(--ouro)}
+/* 5 · faixas */
+.faixa{position:absolute;left:-160px;width:1400px;height:124px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:800;font-size:50px;letter-spacing:.04em;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.faixa span{display:inline-block}
+.faixa i{font-style:normal;opacity:.6;margin:0 26px}
+.fa{top:560px;background:var(--ac);color:var(--creme)}
+.fb{top:760px;background:var(--creme);color:var(--rubi)}
+.fc{top:960px;background:var(--ouro);color:var(--vinho)}
+.vem{position:absolute;left:80px;top:1320px;font-size:128px;line-height:1}
+.vem .d{color:var(--ouro);font-family:"Inter",sans-serif;font-weight:800}
+/* 6 · CTA */
+.coluna{position:absolute;top:0;width:520px;display:flex;flex-direction:column;gap:24px}
+.coluna img{width:520px;height:690px;object-fit:cover;border-radius:24px;opacity:.6}
+.col1{left:-10px}.col2{left:570px}
+.veu{position:absolute;inset:0;background:radial-gradient(70% 34% at 50% 40%,rgba(18,6,10,.78) 0%,rgba(18,6,10,.5) 70%,rgba(18,6,10,.35) 100%)}
+.veu2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.55),rgba(18,6,10,.45) 40%,rgba(18,6,10,.8) 70%,rgba(18,6,10,.92))}
+.coluna.borrada img{filter:blur(6px);opacity:.32}
+.cta-escuro{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.55) 0%,rgba(18,6,10,.35) 30%,rgba(18,6,10,.92) 55%,rgba(18,6,10,.98) 100%)}
+.nome{position:absolute;left:80px;top:640px;font-size:104px;letter-spacing:.01em;text-transform:uppercase}
+.nome-sub{position:absolute;left:84px;top:772px;font-size:32px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro)}
+.cta-t{position:absolute;left:80px;right:60px;bottom:785px;font-size:104px;line-height:1.04}
+.cta-t .d{color:var(--ouro);font-family:"Inter",sans-serif;font-weight:800}
+.chat{position:absolute;left:80px;right:80px;top:250px;height:250px;border-radius:26px;background:rgba(17,27,33,.94);overflow:hidden}
+.chat-h{height:86px;display:flex;align-items:center;gap:20px;padding:0 26px;background:#202c33}
+.chat-h img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.chat-h b{display:block;font-size:32px}.chat-h small{font-size:24px;color:#25D366}
+.bolha{position:absolute;right:26px;top:118px;padding:18px 26px;border-radius:18px;background:#005c4b;font-size:34px;font-weight:700}
+.bolha small{display:block;text-align:right;font-size:22px;color:#53bdeb;margin-top:4px}
+.botao{position:absolute;left:80px;top:1165px;width:920px;height:150px;border-radius:75px;background:#25D366;display:flex;align-items:center;justify-content:center;gap:24px;font-size:54px;font-weight:800;overflow:hidden;box-shadow:0 18px 50px rgba(37,211,102,.45)}
+.botao i{width:72px;height:72px}.botao svg{width:100%;height:100%}
+.shine{position:absolute;top:-20px;bottom:-20px;left:0;width:110px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0))}
+.num{position:absolute;left:80px;top:1328px;font-size:112px;font-weight:800;line-height:1;letter-spacing:-.035em}
+.num small{display:block;font-size:32px;font-weight:600;opacity:.8;letter-spacing:0;margin-top:10px}
+.toque{position:absolute;left:480px;top:1180px;width:120px;height:120px;border-radius:50%;border:7px solid #fff;opacity:0}
+/* acabamento */
+.vinheta{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
+.grao{position:absolute;inset:-60px;background:url("media/grao.png");opacity:.1;mix-blend-mode:overlay}
+.brilho{position:absolute;inset:0;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 38%,rgba(255,244,225,.12) 46%,rgba(255,248,235,.26) 50%,rgba(255,244,225,.12) 54%,transparent 62%)}
+.saida{position:absolute;inset:0;background:#000;opacity:0}
+
+/* LEGENDA CINÉTICA (kit): cada palavra é máscara, letras sobem de dentro com desfoque; destaque com brilho correndo */
+.kin .ch{display:inline-block;overflow:hidden;padding:.06em .02em .1em;margin-bottom:-.1em;vertical-align:bottom}
+.kin .k{display:inline-block;will-change:transform}
+.kin .ch.d .k{background:linear-gradient(100deg,var(--ouro) 0%,var(--ouro) 40%,#fff6df 50%,var(--ouro) 60%,var(--ouro) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* blocos do template */
+.gl{position:absolute;inset:0;width:1080px;height:1920px}
+#s4esc{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 40%,rgba(18,6,10,.35),rgba(18,6,10,.86));opacity:0}
+.sub{position:absolute;overflow:visible;left:0;top:0;width:10px;height:10px}
+#lk{position:absolute;inset:-16%;opacity:0;overflow:hidden;mix-blend-mode:screen}
+#lk i{position:absolute;inset:-20%}
+#lk .lk-a{background:radial-gradient(ellipse 60% 70% at 12% 50%,rgb(255 236 200/92%),transparent 45%),radial-gradient(ellipse 80% 90% at 26% 54%,rgb(255 140 90/70%),transparent 66%);filter:blur(30px)}
+#lk .lk-r{background:radial-gradient(ellipse 66% 70% at 80% 30%,rgb(230 60 80/55%),rgb(200 80 90/22%) 48%,transparent 76%);filter:blur(43px)}
+#lk .lk-g{background:linear-gradient(104deg,transparent 24%,rgb(255 170 90/30%) 40%,rgb(255 245 210/72%) 51%,rgb(255 150 80/22%) 62%,transparent 78%);filter:blur(22px)}
+/*WM_CSS*/
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.0" data-width="1080" data-height="1920">
+<i hidden data-cena="Abertura: palavra-máscara" data-tipo="começo" data-at="0" data-dur="3.4" data-nota="a foto vive dentro da palavra e a câmera atravessa a letra"></i>
+<i hidden data-cena="Vitrine suspensa" data-tipo="começo" data-at="3.4" data-dur="6.7" data-nota="4 produtos pendurados balançando, câmera de lado"></i>
+<i hidden data-cena="Segundo público" data-tipo="meio" data-at="10.1" data-dur="4.2" data-nota="íris + cortes no ritmo + frase dividida"></i>
+<i hidden data-cena="Lupa 3D no detalhe" data-tipo="meio" data-at="14.3" data-dur="2.9" data-nota="lente de vidro amplia o detalhe do produto"></i>
+<i hidden data-cena="Objeto 3D" data-tipo="meio" data-at="17.2" data-dur="2.4" data-nota="alianças / gema / caixa girando sobre a 2ª foto"></i>
+<i hidden data-cena="Faixas com as informações" data-tipo="fim" data-at="19.6" data-dur="3.0" data-nota="só informação confirmada (bio/dono)"></i>
+<i hidden data-cena="Celular WhatsApp + CTA" data-tipo="fim" data-at="22.6" data-dur="7.4" data-nota="iPhone 3D com a conversa · botão + número"></i>
+
+<!-- 1 · 0–3.4 palavra-máscara: a foto vive dentro da palavra e a câmera atravessa a letra -->
+<div id="s1" class="clip" data-start="0" data-duration="3.6" data-track-index="1" style="z-index:10">
+ <div class="fundo-vinho"></div>
+ <div class="coluna col1" id="s1c1">{{html:col_s1c1}}</div>
+ <div class="coluna col2" id="s1c2">{{html:col_s1c2}}</div>
+ <div class="veu"></div>
+ <img id="s1foto" class="cheia" src="{{foto_abertura}}" style="opacity:0" />
+ <div class="local"><b style="font-size:{{local_tamanho}}px">{{local_nome}}</b><i></i><small>{{local_sub}}</small></div>
+ {{html:selo_html}}
+ <div class="mascara pf" style="font-size:{{mascara_tamanho}}px">{{mascara_palavra}}</div>
+ <div class="mascara-borda pf" style="font-size:{{mascara_tamanho}}px">{{mascara_palavra}}</div>
+ <div class="mascara-sub kin">{{html:frase_abertura}}</div>
+</div>
+
+<!-- 2 · 3.4–10.2 vitrine suspensa: produtos pendurados balançando, câmera viajando de lado -->
+<div id="s2" class="clip" data-start="3.4" data-duration="7.0" data-track-index="2" style="z-index:12">
+ <div class="fundo-vinho"></div>
+ <div class="coluna col1 borrada" id="s2c1">{{html:col_s2c1}}</div>
+ <div class="coluna col2 borrada" id="s2c2">{{html:col_s2c2}}</div>
+ <div class="veu2"></div>
+ <div class="trilho">
+  <div class="pend" id="pd0" style="left:260px"><i class="fio"></i><i class="gancho"></i><img src="{{vit1_foto}}"/><b><small>01</small>{{vit1_nome}}</b></div>
+  <div class="pend" id="pd1" style="left:960px"><i class="fio"></i><i class="gancho"></i><img src="{{vit2_foto}}"/><b><small>02</small>{{vit2_nome}}</b></div>
+  <div class="pend" id="pd2" style="left:1660px"><i class="fio"></i><i class="gancho"></i><img src="{{vit3_foto}}"/><b><small>03</small>{{vit3_nome}}</b></div>
+  <div class="pend" id="pd3" style="left:2360px"><i class="fio"></i><i class="gancho"></i><img src="{{vit4_foto}}"/><b><small>04</small>{{vit4_nome}}</b></div>
+ </div>
+ <div class="titulo pf kin" style="font-size:{{frase_vitrine_tamanho}}px">{{html:frase_vitrine}}</div>
+</div>
+
+<!-- 3 · 10.1–14.4 segundo público: íris abre sobre o vídeo/foto, cortes no ritmo, frase dividida -->
+{{html:midia_meio_html}}
+<div id="s3" class="clip" data-start="10.1" data-duration="4.4" data-track-index="3" style="z-index:15">
+ <div class="ler"></div>
+ <i class="barra"></i>
+ <div class="ele-l" style="font-size:{{meio_tamanho}}px">{{meio_l1}}</div>
+ <div class="ele-r" style="font-size:{{meio_tamanho}}px">{{meio_l2}}</div>
+ <div class="persiana" id="pers1"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<!-- 4 · 14.3–19.7 destaque: lupa 3D no detalhe, depois objeto 3D sobre a 2ª foto -->
+<div id="s4" class="clip" data-start="14.3" data-duration="5.4" data-track-index="4" style="z-index:16">
+ <img id="s4a" class="cheia" src="{{foto_detalhe}}" />
+ <canvas id="s4lupa" class="gl" width="1080" height="1920"></canvas>
+ <img id="s4b" class="cheia" src="{{foto_objeto}}" style="opacity:0" />
+ <div id="s4esc"></div>
+ <canvas id="s4obj" class="gl" width="1080" height="1920"></canvas>
+ <div class="ler"></div>
+ <div class="letras pf kin" id="s4t" style="font-size:{{frase_destaque_tamanho}}px">{{html:frase_destaque}}</div>
+</div>
+
+<!-- 5 · 19.6–22.7 faixas: três fitas com as informações reais da bio cruzando a tela -->
+<div id="s5" class="clip" data-start="19.6" data-duration="3.1" data-track-index="5" style="z-index:15">
+ <img id="s5f" class="cheia" src="{{foto_info}}" />
+ <div class="ler"></div>
+ <div class="faixa fa" id="fa"><span>{{html:faixa1_html}}</span></div>
+ <div class="faixa fb" id="fb"><span>{{html:faixa2_html}}</span></div>
+ <div class="faixa fc" id="fc"><span>{{html:faixa3_html}}</span></div>
+ <div class="vem pf kin" style="font-size:{{frase_info_tamanho}}px">{{html:frase_info}}<svg class="sub" id="u5" viewBox="0 0 720 60" preserveAspectRatio="none"><path d="M14 38 C 150 14, 330 10, 520 22 S 690 34, 706 18" fill="none" stroke="#D9B26A" stroke-width="13" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" vector-effect="non-scaling-stroke"/></svg></div>
+</div>
+
+<!-- 6 · 22.6–30 CTA: colunas de fotos rolando atrás do celular 3D com a conversa -->
+<div id="s6" class="clip" data-start="22.6" data-duration="7.4" data-track-index="6" style="z-index:16">
+ <div class="fundo-vinho"></div>
+ <div class="coluna col1" id="col1">{{html:col_col1}}</div>
+ <div class="coluna col2" id="col2">{{html:col_col2}}</div>
+ <div class="cta-escuro"></div>
+ <canvas id="s6gl" class="gl" width="1080" height="1920"></canvas>
+ <div class="cta-t pf kin" style="font-size:{{frase_cta_tamanho}}px">{{html:frase_cta}}<svg class="sub" id="u6" viewBox="0 0 720 60" preserveAspectRatio="none"><path d="M14 38 C 150 14, 330 10, 520 22 S 690 34, 706 18" fill="none" stroke="#D9B26A" stroke-width="13" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" vector-effect="non-scaling-stroke"/></svg></div>
+ <div class="botao"><i><svg viewBox="0 0 24 24"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2z" fill="#fff"/><path d="M8.6 7.3c.3-.6.6-.6.9-.6h.6c.2 0 .5.1.7.6l.9 2.2c.1.2.1.5-.1.7l-.6.8c-.2.2-.2.4 0 .7.9 1.4 2 2.4 3.5 3.1.3.1.5.1.7-.1l.9-1c.2-.3.5-.3.8-.2l2.1 1c.3.2.5.3.5.5 0 .6-.2 1.4-.9 1.9-.6.5-1.6.8-2.6.6-1.9-.4-4.1-1.7-5.7-3.7-1.4-1.7-2-3.3-2-4.5 0-1 .4-1.6.8-2z" fill="#25D366"/></svg></i><span>{{botao}}</span><b class="shine"></b></div>
+ <div class="num">{{whatsapp}}<small>{{handle}}</small></div>
+ <i class="toque"></i>
+</div>
+
+<div id="assin" class="clip" data-start="3.4" data-duration="19.3" data-track-index="10" style="z-index:70"><div class="assin">{{assin_nome}}<small>{{assin_sub}}</small></div></div>
+<div id="brilho" class="clip" data-start="0" data-duration="30" data-track-index="7" style="z-index:80"><div class="brilho"></div></div>
+<div id="leak" class="clip" data-start="0" data-duration="30" data-track-index="11" style="z-index:85;pointer-events:none"><div id="lk"><i class="lk-a"></i><i class="lk-r"></i><i class="lk-g"></i></div></div>
+<div id="acab" class="clip" data-start="0" data-duration="30" data-track-index="8" style="z-index:95"><div class="vinheta"></div><div class="grao"></div></div>
+<div id="saida" class="clip" data-start="28.9" data-duration="1.1" data-track-index="9" style="z-index:97"><div class="saida"></div></div>
+<!--WM_HTML-->
+<audio id="trilha" src="sons/mix.wav" data-start="0" data-duration="30" data-track-index="40" data-volume="1"></audio>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const F=(s,a,b,t)=>tl.fromTo(s,a,Object.assign({immediateRender:false},b),t);
+
+
+/* KIT · legenda cinética: entra letra a letra de dentro da máscara (desfoque + giro leve), deriva devagar
+   enquanto está na tela, o destaque ganha um brilho correndo, e sai subindo letra a letra */
+function kin(sel,t0,t1,o){o=o||{};const el=document.querySelector(sel);if(!el)return;
+ el.querySelectorAll(".ch").forEach(w=>{w.innerHTML=w.textContent.split(" ").map(p=>[...p].map(c=>'<span class="k">'+c+'</span>').join("")).join('<span class="k">&nbsp;</span>')});
+ tl.set(sel+" .k",{yPercent:115,opacity:0},0);
+ F(sel+" .k",{yPercent:115,opacity:0,rotation:o.giro??7,filter:"blur(12px)"},{yPercent:0,opacity:1,rotation:0,filter:"blur(0px)",duration:.95,stagger:o.passo??.028,ease:"expo.out"},t0);
+ F(sel,{x:0,scale:1},{x:o.deriva??22,scale:1.035,duration:t1-t0,ease:"none",transformOrigin:"0% 50%"},t0);
+ F(sel+" .ch.d .k",{backgroundPosition:"100% 0"},{backgroundPosition:"-50% 0",duration:1.4,ease:"sine.inOut"},t0+.6);
+ if(o.sai!==false)F(sel+" .k",{yPercent:0,opacity:1,filter:"blur(0px)"},{yPercent:-115,opacity:0,filter:"blur(10px)",duration:.4,stagger:.012,ease:"power3.in"},t1-.45);
+}
+kin("#s1 .mascara-sub",.55,2.5,{sai:false});
+kin("#s2 .titulo",3.9,10.2);
+kin("#s4t",14.8,19.5,{passo:.035});
+kin("#s5 .vem",20.5,22.5);
+kin("#s6 .cta-t",26.900000000000002,30,{sai:false,deriva:10});
+
+
+/* 1 · palavra-máscara */
+F("#s1 .local b",{opacity:0,letterSpacing:"0.3em"},{opacity:1,letterSpacing:"0.06em",duration:1.1,ease:"expo.out"},0);
+F("#s1 .local i",{width:0},{width:260,duration:.8,ease:"expo.out"},.25);
+F("#s1 .local small",{opacity:0,y:16},{opacity:1,y:0,duration:.6,ease:"power3.out"},.4);
+F("#s1 .local",{opacity:1,y:0},{opacity:0,y:-40,duration:.35,ease:"power2.in"},2.4);
+F("#s1 .selo",{opacity:0,y:20,xPercent:-50},{opacity:1,y:0,xPercent:-50,duration:.5,ease:"power3.out"},.9);
+F("#s1c1",{y:-200},{y:-900,duration:3.6,ease:"none"},0);
+F("#s1c2",{y:-1000},{y:-300,duration:3.6,ease:"none"},0);
+F("#s1 .veu",{opacity:1},{opacity:0,duration:.6},2.9);
+F("#assin .assin",{opacity:0,y:-14,xPercent:-50},{opacity:1,y:0,xPercent:-50,duration:.6,ease:"power3.out"},3.6);
+F("#assin .assin",{opacity:1},{opacity:0,duration:.3},22.3);
+F("#s1 .mascara, #s1 .mascara-borda",{clipPath:"inset(100% 0% 0% 0%)",y:120},{clipPath:"inset(0% 0% 0% 0%)",y:0,duration:1.0,ease:"expo.out"},0);
+F("#s1 .mascara",{backgroundPosition:"160% 0%, 50% 52%"},{backgroundPosition:"-60% 0%, 50% 66%",duration:2.4,ease:"sine.inOut"},0);
+F("#s1 .mascara-borda",{opacity:.5},{opacity:1,duration:.8,ease:"sine.inOut",yoyo:true,repeat:1},.6);
+F("#s1 .mascara-sub",{opacity:1},{opacity:0,duration:.3,ease:"power2.in"},2.3);
+F("#s1 .mascara, #s1 .mascara-borda",{scale:1},{scale:14,duration:1.1,ease:"expo.in"},2.4);
+F("#s1foto",{opacity:0,scale:1.35},{opacity:1,scale:1.1,duration:.8,ease:"power2.out"},2.8);
+F("#s1 .selo",{opacity:1},{opacity:0,duration:.3},2.5);
+
+/* 2 · vitrine suspensa */
+F("#s2c1",{y:0},{y:-1000,duration:7,ease:"none"},3.4);
+F("#s2c2",{y:-1100},{y:-100,duration:7,ease:"none"},3.4);
+F("#s2 .trilho",{x:250},{x:-1900,duration:7.0,ease:"power1.inOut"},3.4);
+[0,1,2,3].forEach(i=>{
+ F("#pd"+i,{rotation:(i%2?-14:14)},{rotation:(i%2?9:-9),duration:1.1,ease:"sine.inOut"},3.4);
+ F("#pd"+i,{rotation:(i%2?9:-9)},{rotation:(i%2?-5:5),duration:1.1,ease:"sine.inOut"},4.5);
+ F("#pd"+i,{rotation:(i%2?-5:5)},{rotation:(i%2?3:-3),duration:1.2,ease:"sine.inOut"},5.6);
+ F("#pd"+i,{rotation:(i%2?3:-3)},{rotation:(i%2?-2:2),duration:1.3,ease:"sine.inOut"},6.8);
+ F("#pd"+i,{rotation:(i%2?-2:2)},{rotation:0,duration:1.4,ease:"sine.inOut"},8.1);
+ F("#pd"+i+" img",{scale:1},{scale:1.06,duration:7,ease:"sine.inOut"},3.4);
+});
+F("#s2 .trilho",{filter:"blur(0px)"},{filter:"blur(14px)",duration:.3,ease:"power2.in"},9.95);
+
+/* 3 · pra ele */
+F("#s3v",{clipPath:"circle(0% at 70% 40%)"},{clipPath:"circle(130% at 70% 40%)",duration:.9,ease:"expo.inOut"},10.1);
+F("#s3",{clipPath:"circle(0% at 70% 40%)"},{clipPath:"circle(130% at 70% 40%)",duration:.9,ease:"expo.inOut"},10.1);
+F("#s3v",{scale:1.25,x:40},{scale:1.08,x:-40,duration:1.65,ease:"sine.inOut"},10.1);
+F("#s3 .barra",{scaleX:0},{scaleX:1,duration:.5,ease:"expo.out"},10.7);
+F("#s3 .ele-l",{x:-900},{x:0,duration:.8,ease:"expo.out"},10.75);
+F("#s3 .ele-r",{x:900},{x:0,duration:.8,ease:"expo.out"},10.95);
+F("#s3 .ele-r",{scale:1.5,filter:"blur(10px)"},{scale:1,filter:"blur(0px)",duration:.5,ease:"expo.out",transformOrigin:"100% 50%"},10.95);
+/* cortes de câmera no tempo: pulo de enquadramento com 1 quadro estourado */
+[[11.75,1.42,-160,90],[12.75,1.18,120,-60]].forEach(([t,sc,x,y])=>{
+ F("#s3v",{filter:"brightness(2.4) saturate(0)"},{filter:"brightness(1) saturate(1)",duration:.12,ease:"none"},t);
+ tl.set("#s3v",{scale:sc,x:x,y:y},t);
+ F("#s3v",{scale:sc,x:x,y:y},{scale:sc*.94,x:x*.6,y:y*.6,duration:.95,ease:"sine.out"},t);});
+F("#s3 .ele-l, #s3 .ele-r",{scale:1},{scale:1.06,duration:.12,yoyo:true,repeat:1,ease:"power2.out"},11.75);
+F("#s3 .ele-l, #s3 .ele-r",{scale:1},{scale:1.06,duration:.12,yoyo:true,repeat:1,ease:"power2.out"},12.75);
+F("#s3 .ele-l",{x:0},{x:-40,duration:2.2,ease:"none"},11.55);
+F("#s3 .ele-r",{x:0},{x:40,duration:2.2,ease:"none"},11.75);
+F("#pers1 i",{scaleY:0},{scaleY:0,duration:.01},10.1);
+F("#pers1 i",{scaleY:0},{scaleY:1,duration:.45,stagger:.05,ease:"power3.in"},13.75);
+
+/* 4 · alianças */
+F("#s4",{clipPath:"inset(0% 0% 100% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.01},14.3);
+F("#s4a",{scale:1.2,y:-40},{scale:1.04,y:30,duration:5.4,ease:"sine.inOut"},14.3);
+F("#s4b",{opacity:0,clipPath:"inset(0% 100% 0% 0%)"},{opacity:1,clipPath:"inset(0% 0% 0% 0%)",duration:.9,ease:"expo.inOut"},17.2);
+F("#s4b",{scale:1.2,x:40},{scale:1.04,x:-30,duration:2.5,ease:"sine.inOut"},17.2);
+F("#s4esc",{opacity:0},{opacity:{{esc_op}},duration:.6,ease:"sine.inOut"},17.5);
+/* palco 3D genérico: lupa no detalhe do produto + objeto 3D (aqui: alianças) */
+const PALCO={t:0};window.__palco=PALCO;
+F(PALCO,{t:0},{t:5.4,duration:5.4,ease:"none",onUpdate:()=>{if(PALCO.render)PALCO.render(PALCO.t)}},14.3);
+
+/* 5 · faixas */
+F("#s5",{clipPath:"polygon(0 0,0 0,0 100%,0 100%)"},{clipPath:"polygon(0 0,100% 0,100% 100%,0 100%)",duration:.8,ease:"expo.inOut"},19.6);
+F("#s5f",{scale:1.25},{scale:1.05,duration:4.6,ease:"sine.out"},19.6);
+F("#fa",{x:-1500,rotation:-6},{x:0,rotation:-6,duration:1.0,ease:"expo.out"},19.9);
+F("#fa span",{x:-30},{x:30,duration:4,ease:"none"},20.1);
+F("#fb",{x:1500,rotation:4},{x:0,rotation:4,duration:1.0,ease:"expo.out"},20.15);
+F("#fb span",{x:30},{x:-30,duration:4,ease:"none"},20.3);
+F("#fc",{x:-1500,rotation:-3},{x:0,rotation:-3,duration:1.0,ease:"expo.out"},20.4);
+F("#fc span",{x:-30},{x:30,duration:3.6,ease:"none"},20.5);
+
+/* 6 · CTA */
+F("#s6",{yPercent:100},{yPercent:0,duration:.8,ease:"expo.inOut"},22.6);
+F("#col1",{y:0},{y:-900,duration:7.4,ease:"none"},22.6);
+F("#col2",{y:-1100},{y:-200,duration:7.4,ease:"none"},22.6);
+tl.set("#s6 .botao",{clipPath:"inset(0% 100% 0% 0% round 75px)"},0);tl.set("#s6 .num",{opacity:0},0);
+F("#s6 .botao",{clipPath:"inset(0% 100% 0% 0% round 75px)"},{clipPath:"inset(0% 0% 0% 0% round 75px)",duration:.6,ease:"expo.inOut"},27.1);
+F("#s6 .num",{y:30,opacity:0},{y:0,opacity:1,duration:.5,ease:"expo.out"},27.35);
+F("#s6 .shine",{xPercent:-150},{xPercent:850,duration:.8,ease:"power2.inOut",repeat:1,repeatDelay:.3},27.5);
+F("#s6 .toque",{scale:.3,opacity:.8},{scale:1.6,opacity:0,duration:.6,ease:"power2.out"},27.900000000000002);
+F("#s6 .botao",{scale:1},{scale:.95,duration:.1,yoyo:true,repeat:1,ease:"power2.out"},27.900000000000002);
+F("#s6 .toque",{scale:.3,opacity:.8},{scale:1.6,opacity:0,duration:.6,ease:"power2.out"},28.5);
+F("#s6 .botao",{scale:1},{scale:.95,duration:.1,yoyo:true,repeat:1,ease:"power2.out"},28.5);
+const CEL={t:0};window.__celular=CEL;
+tl.set("#s6gl",{opacity:0},0); tl.set("#s6gl",{opacity:1},22.900000000000002);
+F(CEL,{t:0},{t:7.10,duration:7.10,ease:"none",onUpdate:()=>{if(CEL.render)CEL.render(CEL.t)}},22.900000000000002);
+
+/* sublinhado à mão e vazamento de luz nas trocas */
+function sublinha(sel,t){const sv=document.querySelector(sel);if(!sv)return;const cont=sv.parentNode;
+ const alvo=()=>[...cont.querySelectorAll(".ch.d")].pop()||cont;
+ tl.set(sv,{left:()=>alvo().offsetLeft,top:()=>alvo().offsetTop+alvo().offsetHeight*.84,width:()=>alvo().offsetWidth,height:()=>Math.max(26,alvo().offsetHeight*.26)},Math.max(0,t-.05));
+ F(sel+" path",{strokeDashoffset:1},{strokeDashoffset:0,duration:.4,ease:"power2.out"},t);}
+sublinha("#u5",21.4); F("#u5",{opacity:1},{opacity:0,duration:.3},22.200000000000003);
+sublinha("#u6",27.700000000000003);
+function vazamento(t,d,pico){d=d||1.1;pico=pico||.85;
+ F("#lk",{opacity:0},{opacity:pico,duration:d*.3,ease:"sine.out"},t-d*.35);
+ F("#lk",{opacity:pico},{opacity:0,duration:d*.6,ease:"sine.in"},t-d*.05);
+ F("#lk .lk-a",{xPercent:-20,scale:.92,rotation:-4},{xPercent:18,scale:1.1,rotation:2,duration:d,ease:"sine.inOut"},t-d*.35);
+ F("#lk .lk-r",{xPercent:20,yPercent:-8,scale:1.08},{xPercent:-16,yPercent:8,scale:.94,duration:d,ease:"sine.inOut"},t-d*.35);
+ F("#lk .lk-g",{xPercent:-28,rotation:-6},{xPercent:24,rotation:4,duration:d,ease:"sine.inOut"},t-d*.35);}
+[3.4,10.1,14.3,19.6,22.6].forEach(t=>vazamento(t,1.1,.8));
+
+/* acabamento */
+[5.2,12.0,16.4,21.5,26.8].forEach(t=>F("#brilho .brilho",{xPercent:-120},{xPercent:120,duration:1.4,ease:"sine.inOut"},t));
+F("#acab .grao",{backgroundPosition:"0px 0px"},{backgroundPosition:"-4177px 2311px",ease:"steps(97)",duration:8,repeat:3},0);
+F("#saida .saida",{opacity:0},{opacity:1,duration:1.1,ease:"sine.inOut"},28.9);
+tl.to({}, {duration: 0}, 30.0);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+
+<script type="module">
+/* Palco 3D genérico (cena 4): LUPA de vidro sobre a foto do produto + OBJETO 3D (alianças | gema).
+   Adaptado do bloco glass-hero (registry HyperFrames). Determinístico: tudo é função do tempo. */
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
+import {RoomEnvironment} from "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/environments/RoomEnvironment.js/+esm";
+const CFG={foto:{{js:foto_detalhe}}, alvo:{{html:lupa_alvo_js}}, lupaTam:{{lupa_tamanho}}, objeto:{{js:objeto}}, metal:{{js:objeto_cor}}, laco:{{js:objeto_laco}}, objY:{{objeto_y}}, tTroca:2.9};
+const host=window.__palco;
+window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+let pronto;window.__hf.buildReady["palco3d"]=new Promise(r=>pronto=r);
+const W=1080,H=1920;
+const carrega=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const mk=(id,alpha)=>{const r=new THREE.WebGLRenderer({canvas:document.getElementById(id),antialias:true,alpha,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H,false);r.outputColorSpace=THREE.SRGBColorSpace;if(alpha)r.setClearColor(0,0);return r;};
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,100);cam.position.set(0,0,10);
+const VH=z=>2*Math.tan(THREE.MathUtils.degToRad(15))*(10-z);
+const wx=(px,z)=>(px-W/2)/W*VH(z)*W/H, wy=(py,z)=>(H/2-py)/H*VH(z);
+
+/* ---- lupa: a foto vira um plano 3D e a lente amplia o que está atrás ---- */
+const r1=mk("s4lupa",false),c1=new THREE.Scene();c1.background=new THREE.Color("#120609");
+{const st=new THREE.Scene();const bx=(w,h,x,y,z,l)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(l,l,l),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);st.add(m)};
+ bx(8,3,-1,6,2,2.5);bx(1.2,9,-7,0,-1,4);bx(1.2,9,7,0,-1,4);st.background=new THREE.Color(.08,.08,.08);c1.environment=new THREE.PMREMGenerator(r1).fromScene(st,.02).texture;}
+const foto=await carrega(CFG.foto);
+const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+if(foto){const g=cv.getContext("2d"),s=Math.max(W/foto.width,H/foto.height);g.drawImage(foto,(W-foto.width*s)/2,(H-foto.height*s)/2,foto.width*s,foto.height*s);}
+const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;
+const PH=VH(-2),PW=PH*W/H;const fundo=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),new THREE.MeshBasicMaterial({map:tx}));fundo.position.z=-2;c1.add(fundo);
+const lg=new THREE.SphereGeometry(1.6,128,64);lg.scale(1,1,.42);
+const lupa=new THREE.Mesh(lg,new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:.7,ior:1.45,roughness:.02,dispersion:.8,attenuationColor:new THREE.Color("#fff4ea"),attenuationDistance:2.4,specularIntensity:1,clearcoat:1,clearcoatRoughness:.03}));c1.add(lupa);
+/* aro metálico da lupa */
+const aro=new THREE.Mesh(new THREE.TorusGeometry(1.6,.07,24,160),new THREE.MeshPhysicalMaterial({color:0xd9b26a,metalness:1,roughness:.22}));c1.add(aro);
+const l1=new THREE.DirectionalLight(0xffffff,2.2);l1.position.set(-4,5,6);c1.add(l1);
+
+/* ---- objeto 3D por cima da segunda foto ---- */
+const r2=mk("s4obj",true),c2=new THREE.Scene();
+c2.environment=new THREE.PMREMGenerator(r2).fromScene(new RoomEnvironment(),.04).texture;
+const k1=new THREE.DirectionalLight(0xfff1dc,2.5);k1.position.set(-3,4,6);c2.add(k1);
+const brilhoL=new THREE.PointLight(0xffffff,40,12);c2.add(brilhoL);
+const grupo=new THREE.Group();c2.add(grupo);
+const metal=new THREE.MeshPhysicalMaterial({color:new THREE.Color(CFG.metal),metalness:1,roughness:.12,clearcoat:1,clearcoatRoughness:.05});
+let A,B;
+if(CFG.objeto==="aliancas"){
+ const tg=new THREE.TorusGeometry(.92,.15,64,200);
+ A=new THREE.Mesh(tg,metal);B=new THREE.Mesh(tg,metal);grupo.add(A,B);
+}else if(CFG.objeto==="caixa"){ /* caixa de presente com laço */
+ const cx=new THREE.MeshPhysicalMaterial({color:new THREE.Color(CFG.metal),roughness:.35,clearcoat:.6,clearcoatRoughness:.2});
+ const fita=new THREE.MeshPhysicalMaterial({color:new THREE.Color(CFG.laco),metalness:.85,roughness:.25});
+ A=new THREE.Group();
+ const corpo=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.3,1.7),cx);corpo.position.y=-.2;A.add(corpo);
+ const tampa=new THREE.Mesh(new THREE.BoxGeometry(1.86,.34,1.86),cx);tampa.position.y=.62;A.add(tampa);
+ for(const r of [0,Math.PI/2]){const f1=new THREE.Mesh(new THREE.BoxGeometry(.26,1.72,1.9),fita);f1.position.y=.0;f1.rotation.y=r;A.add(f1);}
+ for(const s of [-1,1]){const l=new THREE.Mesh(new THREE.TorusGeometry(.3,.08,16,48),fita);l.position.set(s*.28,.95,0);l.rotation.set(0,0,s*.5);l.scale.set(1,.7,1);A.add(l);}
+ grupo.add(A);
+}else if(CFG.objeto==="gema"){ /* gema lapidada */
+ const gg=new THREE.OctahedronGeometry(1.1,0);gg.scale(1,1.25,1);
+ A=new THREE.Mesh(gg,new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:1.2,ior:2.4,roughness:0,dispersion:5,specularIntensity:1}));grupo.add(A);
+}
+const T=CFG.tTroca;
+host.render=t=>{
+ /* lupa */
+ const sc=1.16-.1*cl(t/5.4);fundo.scale.set(sc,sc,1);
+ const [a,b]=CFG.alvo,k=io((t-.5)/1.4),px=a[0]+(b[0]-a[0])*k,py=a[1]+(b[1]-a[1])*k;
+ const sx=W/2+(px-W/2)*sc,sy=H/2+(py-H/2)*sc,sobe=eo((t-.05)/.6);
+ const lx=wx(sx,1.2)+Math.sin(t*1.9)*.04,ly=wy(sy,1.2)-4*(1-sobe)+Math.sin(t*2.6)*.03;
+ lupa.position.set(lx,ly,1.2);aro.position.set(lx,ly,1.2);
+ const ls=CFG.lupaTam*(1+.06*Math.sin(t*3));lupa.scale.setScalar(ls);aro.scale.setScalar(ls);
+ lupa.rotation.set(Math.sin(t*1.7)*.25,Math.sin(t*1.3)*.3,0);aro.rotation.copy(lupa.rotation);
+ r1.render(c1,cam);
+ /* objeto */
+ const u=t-T-.15, ent=eo(u/.9);
+ grupo.visible=u>0&&CFG.objeto!=="nenhum";
+ if(u>0){
+  if(B){A.position.set(-.5-2.6*(1-ent),0,0);B.position.set(.5+2.6*(1-ent),0,0);
+   A.rotation.set(0,.35+(1-ent)*3,0);B.rotation.set(Math.PI/2,0,(1-ent)*-3);}
+  else{A.rotation.set(.3,u*1.4,0);}
+  grupo.position.set(0,wy(CFG.objY,0)-3*(1-ent),0);
+  grupo.rotation.set(.25+Math.sin(u*1.1)*.12,u*.9,Math.sin(u*.8)*.08);
+  grupo.scale.setScalar(.6+.4*ent);
+  brilhoL.position.set(Math.sin(u*2.2)*2.2,1.6+Math.cos(u*1.7)*.6,2.5);
+ }
+ r2.render(c2,cam);};
+host.render(host.t||0);pronto();
+</script>
+
+<script type="module">
+/* Celular 3D com WhatsApp: modelo iphone.glb (bloco vfx-iphone-device); tela redesenhada por tempo. */
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.184.0/+esm";
+import {GLTFLoader} from "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/loaders/GLTFLoader.js/+esm";
+import {RoomEnvironment} from "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/environments/RoomEnvironment.js/+esm";
+const CHAT={nome:{{js:chat_nome}},avatar:{{js:foto_avatar}},msg:[
+ {out:true, txt:{{js:msg1}}, at:.55, hora:"10:42"},
+ {out:true, txt:{{js:msg2}}, at:1.05, hora:"10:42"},
+ {out:false,txt:{{js:msg3}}, at:2.45, hora:"10:43"},
+ {out:false,txt:{{js:msg4}}, at:2.85, hora:"10:43"}], lido:1.5, dig:[1.75,2.45],
+ fecha:3.75, recua:4.3, recuoZ:-7, recuoY:1.9};
+const host=window.__celular;
+window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+let pronto;window.__hf.buildReady["rf-celular"]=new Promise(r=>pronto=r);
+const W=1080,H=1920;
+const carrega=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});
+try{for(const [w,f] of [[800,"inter-800"],[700,"inter-700"],[500,"inter-500"]]){const ff=new FontFace("Inter",`url(fonts/${f}.woff2)`,{weight:String(w)});document.fonts.add(await ff.load());}}catch(e){console.error("[celular] fonte",e)}
+const avatar=await carrega(CHAT.avatar);
+const SC=2,SW=390,SH=844,tela=document.createElement("canvas");tela.width=SW*SC;tela.height=SH*SC;const g=tela.getContext("2d");
+const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},bk=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function quebra(txt,max,font){g.font=font;const ws=txt.split(" "),ls=[];let l="";for(const w of ws){const t=l?l+" "+w:w;if(g.measureText(t).width>max&&l){ls.push(l);l=w}else l=t}ls.push(l);return ls;}
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);}
+function ticks(x,y,cor){g.strokeStyle=cor;g.lineWidth=1.6;g.lineCap="round";g.lineJoin="round";for(const dx of [0,5]){g.beginPath();g.moveTo(x+dx,y);g.lineTo(x+dx+3,y+3.2);g.lineTo(x+dx+9,y-3.5);g.stroke();}}
+function desenha(t){
+ g.setTransform(SC,0,0,SC,0,0);g.fillStyle="#000";g.fillRect(0,0,SW,SH);
+ g.save();rr(10,10,SW-20,SH-20,46);g.clip();
+ g.fillStyle="#EFE7DE";g.fillRect(0,0,SW,SH);
+ g.fillStyle="rgba(160,140,110,.10)";for(let y=150;y<SH;y+=38)for(let x=(y/38%2)*19+14;x<SW;x+=38){g.beginPath();g.arc(x,y,2.2,0,7);g.fill();}
+ g.fillStyle="#008069";g.fillRect(0,0,SW,118);
+ g.fillStyle="#fff";g.font="600 15px Inter";g.textAlign="left";g.fillText("10:43",42,40);g.textAlign="right";g.fillText("5G",SW-44,40);g.textAlign="left";
+ g.fillStyle="#000";rr(SW/2-56,20,112,32,16);g.fill();
+ g.strokeStyle="#fff";g.lineWidth=2.6;g.lineCap="round";g.beginPath();g.moveTo(30,80);g.lineTo(22,89);g.lineTo(30,98);g.stroke();
+ g.save();g.beginPath();g.arc(62,89,20,0,7);g.clip();
+ if(avatar){const s=40/Math.min(avatar.width,avatar.height);g.drawImage(avatar,62-avatar.width*s/2,89-avatar.height*s/2,avatar.width*s,avatar.height*s);}else{g.fillStyle="#8a1c2b";g.fillRect(42,69,40,40);}
+ g.restore();
+ g.fillStyle="#fff";g.font="700 17px Inter";g.fillText(CHAT.nome,92,85);
+ const dig=t>=CHAT.dig[0]&&t<CHAT.dig[1];g.font="500 13px Inter";g.fillStyle="rgba(255,255,255,.85)";g.fillText(dig?"digitando...":"online",92,104);
+ g.strokeStyle="#fff";g.lineWidth=2;rr(SW-108,80,22,15,3);g.stroke();g.beginPath();g.moveTo(SW-86,87);g.lineTo(SW-78,82);g.lineTo(SW-78,93);g.closePath();g.stroke();
+ g.beginPath();g.arc(SW-48,88,8,-.4,4.4);g.stroke();
+ g.fillStyle="rgba(255,255,255,.92)";rr(SW/2-34,132,68,24,8);g.fill();g.fillStyle="#54656f";g.font="600 12px Inter";g.textAlign="center";g.fillText("HOJE",SW/2,149);g.textAlign="left";
+ let y=172;const FT="500 17px Inter",LH=23,MAX=250;
+ for(const m of CHAT.msg){
+  if(t<m.at)continue;
+  const ls=quebra(m.txt,MAX,FT);g.font=FT;const lw=Math.max(...ls.map(l=>g.measureText(l).width));
+  const bw=Math.max(lw+24,m.out?130:100)+(ls.length===1?(m.out?76:52):0), bh=ls.length*LH+(ls.length===1?16:34);
+  const k=bk((t-m.at)/.22),x=m.out?SW-18-bw:18;
+  g.save();const ox=m.out?x+bw:x,oy=y+bh;g.translate(ox,oy);g.scale(.75+.25*k,.75+.25*k);g.translate(-ox,-oy);g.globalAlpha=cl((t-m.at)/.12);
+  g.shadowColor="rgba(0,0,0,.12)";g.shadowBlur=2;g.shadowOffsetY=1;
+  g.fillStyle=m.out?"#D9FDD3":"#ffffff";rr(x,y,bw,bh,10);g.fill();g.shadowColor="transparent";
+  g.fillStyle="#111b21";g.font=FT;ls.forEach((l,i)=>g.fillText(l,x+12,y+24+i*LH));
+  g.font="500 11px Inter";g.fillStyle="#667781";g.textAlign="right";g.fillText(m.hora,x+bw-(m.out?30:10),y+bh-8);g.textAlign="left";
+  if(m.out)ticks(x+bw-25,y+bh-13,t>=CHAT.lido?"#53BDEB":"#8696a0");
+  g.restore();y+=bh+8;}
+ if(dig){const k=bk((t-CHAT.dig[0])/.2);g.save();g.translate(18,y+40);g.scale(.75+.25*k,.75+.25*k);g.translate(-18,-(y+40));
+  g.fillStyle="#fff";rr(18,y,70,40,10);g.fill();for(let i=0;i<3;i++){const b=Math.sin((t-CHAT.dig[0])*14-i*.9);g.fillStyle=`rgba(134,150,160,${.55+.35*Math.max(0,b)})`;g.beginPath();g.arc(38+i*15,y+20-Math.max(0,b)*4,4.5,0,7);g.fill();}
+  g.restore();}
+ g.fillStyle="#fff";rr(14,SH-86,SW-86,50,25);g.fill();g.fillStyle="#8696a0";g.font="500 16px Inter";g.fillText("Mensagem",56,SH-55);
+ g.fillStyle="#00A884";g.beginPath();g.arc(SW-42,SH-61,25,0,7);g.fill();
+ g.strokeStyle="#fff";g.lineWidth=2.4;rr(SW-47,SH-74,10,17,5);g.stroke();g.beginPath();g.arc(SW-42,SH-62,9,.2,Math.PI-.2);g.stroke();g.beginPath();g.moveTo(SW-42,SH-53);g.lineTo(SW-42,SH-48);g.stroke();
+ g.fillStyle="#111";rr(SW/2-67,SH-22,134,5,3);g.fill();g.restore();}
+desenha(0);
+const texTela=new THREE.CanvasTexture(tela);texTela.colorSpace=THREE.SRGBColorSpace;texTela.anisotropy=8;
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById("s6gl"),antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0,0);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const k1=new THREE.DirectionalLight(0xffe7c8,2.2);k1.position.set(-4,5,6);scene.add(k1);
+const k2=new THREE.DirectionalLight(0xffffff,1.2);k2.position.set(5,-2,4);scene.add(k2);
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,100);cam.position.set(0,0,10);
+const grupo=new THREE.Group();scene.add(grupo);
+const gltf=await new GLTFLoader().loadAsync("models/iphone.glb");const m=gltf.scene;
+{const box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3());m.scale.setScalar(3.2/sz.y);box.setFromObject(m);m.position.sub(box.getCenter(new THREE.Vector3()));}
+m.traverse(c=>{if(!c.isMesh)return;if(c.name.indexOf("front-glass")===0){
+ const ge=c.geometry;ge.computeBoundingBox();const bb=ge.boundingBox,pos=ge.attributes.position,w=bb.max.x-bb.min.x||1,h=bb.max.y-bb.min.y||1,uv=new Float32Array(pos.count*2);
+ for(let i=0;i<pos.count;i++){uv[i*2]=(pos.getX(i)-bb.min.x)/w;uv[i*2+1]=(pos.getY(i)-bb.min.y)/h;}ge.setAttribute("uv",new THREE.BufferAttribute(uv,2));
+ c.material=new THREE.MeshBasicMaterial({map:texTela,toneMapped:false});}});
+m.updateWorldMatrix(true,true);
+{const f=m.getObjectByName("front-glass"),b=m.getObjectByName("rear-window");if(f&&b){const fp=new THREE.Vector3(),bp=new THREE.Vector3();f.getWorldPosition(fp);b.getWorldPosition(bp);
+ if(fp.z<bp.z){m.rotation.y+=Math.PI;texTela.wrapS=THREE.RepeatWrapping;texTela.repeat.x=-1;texTela.offset.x=1;}}}
+grupo.add(m);
+host.render=t=>{
+ desenha(t);texTela.needsUpdate=true;
+ const sobe=eo(t/.7),gira=eo(t/.85),perto=io((t-.25)/.75),recua=io((t-CHAT.fecha)/(CHAT.recua-CHAT.fecha));
+ let z=3.15*perto+.2*cl((t-1)/1)*(1-recua),y=-7.5*(1-sobe);
+ z=z*(1-recua)+CHAT.recuoZ*recua;y=y*(1-recua)+CHAT.recuoY*recua+Math.sin(t*2.2)*.05*recua;
+ grupo.position.set(0,y,z);
+ grupo.rotation.set(.22*(1-gira)+.05*recua,-2.4*(1-gira)+Math.sin(t*1.3)*.05-.24*recua+Math.sin(t*1.1)*.06*recua,-.12*(1-gira)+.03*recua);
+ renderer.render(scene,cam);};
+host.render(host.t||0);pronto();
+</script>
+</body>
+</html>

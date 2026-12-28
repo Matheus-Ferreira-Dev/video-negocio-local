@@ -1,0 +1,52 @@
+{
+ "nome": "Clínica Exemplo",
+ "cor": "#C49A6C",
+ "marca_dagua": {"texto": "SUA MARCA", "linha": "PRÉVIA · NÃO AUTORIZADO PARA POSTAGEM"},
+ "campos": {
+  "foto_abertura": "fotos/fachada.jpg",
+  "local_frase": "em Sua Cidade",
+  "nome1": "CLÍNICA",
+  "nome2": "EXEMPLO",
+
+  "foto_ambiente": "fotos/recepcao.jpg",
+  "categoria_frase": "uma clínica pensada pra você",
+  "categoria1": "estética",
+  "categoria2": "facial",
+
+  "servicos_frase": "o que a gente faz",
+  "serv1_img": "media/sv_limpeza.jpg",   "serv1_l1": "Limpeza",   "serv1_l2": "de pele",
+  "serv2_img": "media/sv_protocolo.jpg", "serv2_l1": "Protocolo", "serv2_l2": "para acne",
+  "serv3_img": "media/sv_skincare.jpg",  "serv3_l1": "Skincare",  "serv3_l2": "com ativos",
+  "lente_frase": "tudo pra cuidar da sua",
+  "lente_palavra": "pele",
+
+  "dif_img": "media/cut_trofeu.png",
+  "dif_frase": "premiada pela sua",
+  "dif_palavra": "confiança",
+  "etq_kicker": "PRÊMIO",
+  "etq_titulo": "Destaque<br>LOCAL",
+  "etq_numero": "2026",
+  "etq_sub": "Clínicas de estética",
+  "iris_x": 758, "iris_y": 560,
+
+  "hoje": 19,
+  "urg_a": "pele", "urg_b": "bonita", "urg_c": "não se faz em", "urg_d": "uma", "urg_e": "semana",
+
+  "ad_frase1": "veja a diferença",
+  "ad_frase2": "chegue nas festas com mais",
+  "ad_palavra": "autoestima",
+  "ad_nota": "menos linhas de expressão, mais confiança na foto",
+  "ad1_antes": "media/ad_antes_b.jpg", "ad1_depois": "media/ad_depois_b.jpg",
+  "ad2_antes": "media/ad_antes_a.jpg", "ad2_depois": "media/ad_depois_a.jpg",
+
+  "vant1": "Avaliação gratuita", "vant2": "Profissional capacitado", "vant3": "Atendimento humanizado",
+  "foto_extra1": "fotos/recepcao.jpg",
+  "foto_extra2": "fotos/cafe.jpg",
+
+  "msg2": "Quero agendar minha avaliação antes do Natal",
+  "msg4": "Vamos marcar sim! Qual o melhor horário pra você?",
+  "whatsapp": "(00) 00000-0000",
+  "handle": "@clinicaexemplo",
+  "assin_local": "SUA CIDADE · UF"
+ }
+}

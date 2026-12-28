@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" data-marca-dagua="on">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>{{titulo}}</title>
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:"Anton";src:url("fonts/anton-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url("fonts/inter-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"Inter";src:url("fonts/inter-700.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Inter";src:url("fonts/inter-800.woff2") format("woff2");font-weight:800}
+@font-face{font-family:"Caveat";src:url("fonts/caveat-600.woff2") format("woff2");font-weight:600}
+:root{--fundo:{{cor_fundo}};--marca:{{cor_marca}};--claro:{{cor_claro}};--dest:{{cor_destaque}};--acao:{{cor_acao}}}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter",system-ui,sans-serif;color:#fff;background:var(--fundo)}
+.clip{position:absolute;inset:0;overflow:hidden}
+.cheia{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.an{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.025em;line-height:.98}
+.d{color:var(--dest)}
+/* revelação letra a letra (Reveal do guia) */
+.rv{perspective:780px}
+.rv .w{display:inline-block;white-space:nowrap}
+.rv .c{display:inline-block}
+
+/* 1 · FLIGHT: cartões em profundidade + cartão central que gira */
+.fl-bg{position:absolute;inset:0;background:radial-gradient(65% 45% at 50% 45%,var(--marca) 0%,var(--fundo) 78%)}
+.dep{position:absolute;left:0;top:0;width:520px;height:650px;padding:18px 18px 70px;background:#fbf7ef;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45);opacity:0}
+.dep img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.palco{position:absolute;left:130px;top:430px;width:820px;height:1010px;perspective:2100px}
+#flcard{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 50px 90px rgba(0,0,0,.5)}
+.frente{background:radial-gradient(90% 70% at 50% 30%,var(--marca),var(--fundo));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;border:3px solid rgba(255,255,255,.14)}
+.frente img{width:560px;height:auto}
+.frente .nm{font-family:"Anton";font-size:150px;line-height:.95;text-transform:uppercase;text-align:center}
+.frente .lc{font-weight:800;font-size:34px;letter-spacing:.26em;text-transform:uppercase;color:var(--claro);opacity:.9}
+.frente .fio{width:200px;height:4px;background:var(--dest)}
+.frente .sl{padding:16px 34px;border-radius:40px;background:var(--dest);color:var(--fundo);font-weight:800;font-size:38px}
+.frente .ct{font-weight:700;font-size:34px;color:var(--claro);opacity:.85}
+.verso{transform:rotateY(180deg)}
+.verso img{width:100%;height:100%;object-fit:cover}
+.fita{position:absolute;left:-400px;width:1900px;height:130px;top:0}
+.fita1{background:linear-gradient(180deg,var(--dest) 0 12px,var(--marca) 12px 118px,var(--dest) 118px)}
+.fita2{height:80px;background:var(--claro)}
+
+/* 2 · SOCIAL: foto -> post -> celular -> conversa */
+.mesa{position:absolute;inset:0;background:radial-gradient(80% 60% at 40% 35%,#e9cfae 0%,#c99a6e 55%,#8c5d3d 100%)}
+.mesa i{position:absolute;left:-600px;width:2400px;height:260px;background:rgba(60,30,10,.22);filter:blur(30px)}
+.mesa .l1{top:300px}.mesa .l2{top:900px}.mesa .l3{top:1500px}
+.sol{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,240,210,.0) 30%,rgba(255,240,210,.35) 48%,rgba(255,240,210,0) 66%);mix-blend-mode:screen}
+.pp{position:absolute;inset:0;perspective:2800px}
+#fone{position:absolute;left:102px;top:252px;width:876px;height:1764px;border-radius:124px;background:linear-gradient(135deg,#d7d9dc,#7d8186 30%,#e9eaec 52%,#6c7075 78%,#c9cbce);box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+#sombra{position:absolute;left:102px;top:252px;width:876px;height:1764px;border-radius:124px;background:rgba(40,18,5,.55);filter:blur(36px);opacity:0}
+.tela{position:absolute;left:28px;top:28px;width:820px;height:1708px;border-radius:98px;overflow:hidden;background:#fff;color:#111}
+.ilha{position:absolute;left:330px;top:22px;width:160px;height:46px;border-radius:24px;background:#000;z-index:5}
+.status{position:absolute;left:0;right:0;top:0;height:64px;z-index:4;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 64px 0;font-weight:700;font-size:26px}
+#feed{position:absolute;left:0;top:64px;width:820px}
+.post{width:820px;height:1420px;position:relative;background:#fff}
+.post .ph{height:104px;display:flex;align-items:center;gap:20px;padding:0 26px}
+.post .ph img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--dest)}
+.post .ph b{font-size:28px;font-weight:800}.post .ph small{display:block;font-size:22px;font-weight:500;color:#666}
+.post .foto{width:820px;height:1025px;object-fit:cover;display:block}
+.post .acoes{height:96px;display:flex;align-items:center;gap:34px;padding:0 28px}
+.post .acoes svg{width:56px;height:56px}
+.post .leg{padding:0 28px;font-size:28px;line-height:1.35;color:#222}
+.post .leg b{font-weight:800}
+.coracao{position:absolute;left:290px;top:400px;width:240px;height:240px;opacity:0}
+.coracao svg,.chk svg{width:100%;height:100%}
+.notif{position:absolute;left:30px;right:30px;top:78px;height:140px;border-radius:38px;background:rgba(245,245,247,.96);box-shadow:0 14px 34px rgba(0,0,0,.25);display:flex;align-items:center;gap:22px;padding:0 26px;opacity:0;z-index:6}
+.notif i{width:84px;height:84px;border-radius:20px;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
+.notif i svg{width:56px;height:56px}
+.notif b{font-size:28px;font-weight:800}.notif span{display:block;font-size:28px;color:#333}
+.notif small{position:absolute;right:30px;top:22px;font-size:22px;color:#777}
+.bolha{position:absolute;max-width:720px;padding:26px 36px;border-radius:40px;font-size:46px;font-weight:700;line-height:1.2;box-shadow:0 22px 50px rgba(0,0,0,.3);opacity:0}
+.b1{left:340px;top:640px;background:#fff;color:#111;border-bottom-left-radius:10px}
+.b2{left:300px;top:860px;background:#d9fdd3;color:#0b3d2b;border-bottom-right-radius:10px}
+.b2 small{display:block;text-align:right;font-size:26px;color:#53bdeb;margin-top:6px}
+.chip{position:absolute;left:70px;right:70px;padding:30px 40px 26px;border-radius:34px;background:rgba(20,8,10,.78);box-shadow:0 20px 50px rgba(0,0,0,.35);font-size:96px;opacity:0}
+
+/* 3 · NOTE: cartãozinho escrito */
+.escuro{position:absolute;inset:0;background:rgba(15,5,6,.62);opacity:0}
+.cartao{position:absolute;left:100px;top:440px;width:880px;height:900px;border-radius:18px;background:linear-gradient(180deg,#fffdf8,#f6efe2);box-shadow:0 50px 100px rgba(0,0,0,.5);color:#3a1d14;opacity:0}
+.cartao .rot{position:absolute;left:60px;top:54px;font-weight:800;font-size:30px;letter-spacing:.22em;text-transform:uppercase;color:var(--marca)}
+.cartao .linhas{position:absolute;left:60px;right:60px;top:150px;bottom:110px;background:repeating-linear-gradient(180deg,transparent 0 119px,rgba(120,80,60,.18) 119px 121px)}
+.bilhete{position:absolute;left:66px;right:60px;top:170px;font-family:"Caveat",cursive;font-weight:600;font-size:{{bilhete_tamanho}}px;line-height:120px;color:#3a1d14}
+.bilhete .t{opacity:0}
+.cursor{display:inline-block;width:5px;height:84px;background:#3a1d14;vertical-align:-10px;margin-left:4px;opacity:0}
+.bilhete .tr{position:relative;display:inline}
+.bilhete svg{position:absolute;left:0;bottom:-6px;width:100%;height:40px;overflow:visible}
+.cartao .sel{position:absolute;left:60px;bottom:-96px;padding:20px 32px;border-radius:40px;background:var(--dest);color:var(--fundo);font-weight:800;font-size:36px;opacity:0;white-space:nowrap}
+.mini{position:absolute;left:760px;top:1180px;width:250px;height:320px;border-radius:16px;overflow:hidden;border:8px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.45);opacity:0}
+.mini img{width:100%;height:100%;object-fit:cover}
+
+/* 4 · MAKE: bastidor */
+.ler{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,4,5,.45) 0%,rgba(10,4,5,0) 26%,rgba(10,4,5,0) 48%,rgba(10,4,5,.82) 78%,rgba(10,4,5,.9) 100%)}
+.mk-t{position:absolute;left:80px;right:60px;top:1110px;font-size:150px;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+.mk-t div{transform-origin:0% 100%}
+
+/* 5 · TYPE: pergunta com linhas repetidas */
+.ty-bg{position:absolute;inset:0;background:var(--acao)}
+.rep{position:absolute;left:-400px;white-space:nowrap;font-size:150px;color:var(--claro);opacity:.17}
+.pergunta{position:absolute;left:80px;right:60px;top:620px;font-size:200px;color:var(--claro)}
+.pergunta div{display:block}
+.pergunta .d{color:var(--dest)}
+.sub{position:absolute;overflow:visible}
+
+/* 6 · SHOWCASE: vitrine em faixa */
+.sc-bg{position:absolute;inset:0;background:radial-gradient(80% 55% at 50% 52%,#fffaf1,var(--claro) 60%,#ead9bf 100%)}
+.sc-t{position:absolute;left:80px;right:60px;top:370px;font-size:132px;color:var(--fundo)}
+.sc-t .d{color:var(--marca)}
+#trilho{position:absolute;left:0;top:800px;width:4000px;height:900px}
+.prod{position:absolute;top:0;width:600px;height:860px;padding:22px 22px 120px;background:#fff;border-radius:14px;box-shadow:0 40px 80px rgba(60,20,10,.3)}
+.prod img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.prod b{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-family:"Anton";font-weight:400;font-size:62px;text-transform:uppercase;color:var(--fundo)}
+.fita-sc{position:absolute;left:0;top:560px;width:1080px;height:420px;overflow:visible}
+
+/* 7 · CLOSE */
+.cl-bg{position:absolute;inset:0;background:radial-gradient(75% 50% at 50% 38%,var(--marca),var(--fundo) 85%)}
+.cl-logo{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;opacity:0}
+.cl-logo img{height:230px}
+.cl-logo b{font-family:"Anton";font-size:140px;text-transform:uppercase}
+.cl-local{position:absolute;left:0;right:0;top:500px;text-align:center;font-weight:800;font-size:32px;letter-spacing:.28em;text-transform:uppercase;color:var(--dest);opacity:0}
+.cl-t{position:absolute;left:80px;right:60px;top:580px;font-size:132px;text-align:center}
+.infos{position:absolute;left:110px;right:110px;top:{{infos_top}}px;display:flex;flex-direction:column;gap:18px}
+.info{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:700;opacity:0}
+.info .chk{width:52px;height:52px;flex:none}
+.botao{position:absolute;left:80px;top:1130px;width:920px;height:150px;border-radius:75px;background:#25D366;display:flex;align-items:center;justify-content:center;gap:24px;font-size:54px;font-weight:800;overflow:hidden;box-shadow:0 18px 50px rgba(37,211,102,.45);opacity:0}
+.botao i{width:72px;height:72px}.botao svg{width:100%;height:100%}
+.shine{position:absolute;top:-20px;bottom:-20px;left:0;width:110px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))}
+.num{position:absolute;left:0;right:0;top:1300px;text-align:center;font-size:112px;font-weight:800;line-height:1;letter-spacing:-.035em;opacity:0}
+.num small{display:block;font-size:34px;font-weight:700;opacity:.85;letter-spacing:.02em;margin-top:14px}
+.seta{position:absolute;left:0;top:0;width:90px;height:110px;opacity:0}
+.onda{position:absolute;left:0;top:0;width:160px;height:160px;border-radius:50%;border:8px solid #fff;opacity:0}
+.volta{position:absolute;top:0;width:300px;height:380px;padding:12px 12px 40px;background:#fbf7ef;border-radius:8px;box-shadow:0 20px 40px rgba(0,0,0,.4);opacity:0}
+.volta img{width:100%;height:100%;object-fit:cover}
+
+/* acabamento */
+.po{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95),rgba(255,210,140,0) 70%)}
+.luz{position:absolute;inset:-200px;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 36%,rgba(255,244,225,.35) 46%,rgba(255,250,240,.8) 50%,rgba(255,244,225,.35) 54%,transparent 64%);opacity:0}
+.vinheta{position:absolute;inset:0;background:radial-gradient(ellipse 78% 62% at 50% 46%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.grao{position:absolute;inset:-60px;background:url("media/grao.png");opacity:.08;mix-blend-mode:overlay}
+.assin{position:absolute;left:50%;top:228px;padding:14px 30px 12px;border-radius:22px;white-space:nowrap;font-weight:800;font-size:30px;letter-spacing:.16em;background:rgba(18,6,8,.7);opacity:0}
+.assin small{font-weight:700;font-size:21px;letter-spacing:.2em;color:var(--dest);display:block;text-align:center;margin-top:4px}
+.preto{position:absolute;inset:0;background:#000;opacity:0}
+/*WM_CSS*/
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.5" data-width="1080" data-height="1920">
+<i hidden data-cena="Flight: cartões em profundidade" data-tipo="começo" data-at="0" data-dur="2.4" data-nota="marca + local no 1º quadro; o cartão gira e entrega a foto do post"></i>
+<i hidden data-cena="Social: foto vira post, post vira celular" data-tipo="começo" data-at="2.3" data-dur="6.6" data-nota="recuo revela o post, coração, rolagem, recuo revela o aparelho, notificação e conversa"></i>
+<i hidden data-cena="Note: cartãozinho escrito" data-tipo="meio" data-at="8.3" data-dur="2.8" data-nota="o bilhete sobe, é digitado, traço no final; miniatura vira a próxima cena"></i>
+<i hidden data-cena="Make: bastidor" data-tipo="meio" data-at="11.0" data-dur="2.9" data-nota="mãos no produto + frase em 3 escalas"></i>
+<i hidden data-cena="Type: a pergunta" data-tipo="meio" data-at="13.27" data-dur="3.1" data-nota="círculo na cor de ação, pergunta em 3 blocos sobre linhas repetidas"></i>
+<i hidden data-cena="Showcase: vitrine" data-tipo="fim" data-at="15.8" data-dur="4.0" data-nota="abertura horizontal, 3 produtos passam pelo centro e se reúnem"></i>
+<i hidden data-cena="Close: chamada" data-tipo="fim" data-at="19.27" data-dur="3.23" data-nota="círculo revela a marca, botão cresce, cursor pressiona, número grande"></i>
+
+<!-- 1 · FLIGHT 0–2.4 -->
+<div id="fl" class="clip" data-start="0" data-duration="2.45" data-track-index="1" style="z-index:10">
+ <div class="fl-bg"></div>
+ {{html:deps_html}}
+ <div class="palco"><div id="flcard">
+  <div class="face frente">{{html:frente_html}}</div>
+  <div class="face verso"><img src="{{foto_heroi}}" style="object-position:{{foco_heroi}}" /></div>
+ </div></div>
+ <div id="fl-po">{{html:poeira_html}}</div>
+ <div class="fita fita1" id="fita1"></div>
+ <div class="fita fita2" id="fita2"></div>
+</div>
+
+<!-- 2 · SOCIAL 2.3–8.9 -->
+<div id="so" class="clip" data-start="2.3" data-duration="8.9" data-track-index="2" style="z-index:12">
+ <div class="mesa"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>
+ <div class="sol"></div>
+ <div id="sombra"></div>
+ <div class="pp"><div id="fone">
+  <div class="tela">
+   <div class="ilha"></div>
+   <div class="status"><span>{{hora}}</span><span>●●● ▮</span></div>
+   <div id="feed">
+    <div class="post" id="post1"><div class="ph"><img src="{{avatar}}"/><div><b>{{handle_curto}}</b><small>{{local}}</small></div></div><img class="foto" src="{{post1_foto}}" style="object-position:{{foco_post1}}"/>
+     <div class="acoes">{{html:svg_coracao_linha}}{{html:svg_balao}}{{html:svg_aviao}}</div><div class="leg"><b>{{handle_curto}}</b> {{legenda1}}</div>
+     <div class="coracao" id="cor1">{{html:svg_coracao_cheio}}</div></div>
+    <div class="post" id="post2"><div class="ph"><img src="{{avatar}}"/><div><b>{{handle_curto}}</b><small>{{local}}</small></div></div><img class="foto" src="{{post2_foto}}" style="object-position:{{foco_post2}}"/>
+     <div class="acoes">{{html:svg_coracao_linha}}{{html:svg_balao}}{{html:svg_aviao}}</div><div class="leg"><b>{{handle_curto}}</b> {{legenda2}}</div>
+     <div class="coracao" id="cor2">{{html:svg_coracao_cheio}}</div></div>
+   </div>
+   <div class="notif" id="notif"><i>{{html:svg_zap}}</i><div><b>{{notif_titulo}}</b><span>{{msg_cliente}}</span></div><small>agora</small></div>
+  </div>
+ </div></div>
+ <div class="chip an rv" id="ch1" style="top:1330px">{{html:frase_post1}}</div>
+ <div class="chip an rv" id="ch2" style="top:1330px">{{html:frase_post2}}</div>
+ <div class="bolha b1" id="b1">{{msg_cliente}}</div>
+ <div class="bolha b2" id="b2">{{msg_loja}}<small>✓✓</small></div>
+</div>
+
+<!-- 3 · NOTE 8.3–11.1 -->
+<div id="nt" class="clip" data-start="8.3" data-duration="2.85" data-track-index="3" style="z-index:14">
+ <div class="escuro" id="nt-esc"></div>
+ <div class="cartao" id="cartao">
+  <div class="rot">{{bilhete_rotulo}}</div>
+  <div class="linhas"></div>
+  <div class="bilhete" id="bilhete">{{html:bilhete_html}}<i class="cursor" id="cur"></i></div>
+  <div class="sel" id="nt-sel">{{bilhete_chip}}</div>
+ </div>
+ <div class="mini" id="mini"><img src="{{mk_capa}}"/></div>
+</div>
+
+<!-- 4 · MAKE 11.0–14.0 -->
+{{html:mk_midia_html}}
+<div id="mk" class="clip" data-start="11.0" data-duration="2.9" data-track-index="5" style="z-index:16">
+ <div class="ler"></div>
+ <div class="mk-t an">{{html:frase_mk_html}}</div>
+</div>
+
+<!-- 5 · TYPE 13.27–16.4 -->
+<div id="ty" class="clip" data-start="13.27" data-duration="3.15" data-track-index="6" style="z-index:18">
+ <div class="ty-bg"></div>
+ {{html:rep_html}}
+ <div class="pergunta an rv" id="perg">{{html:pergunta_html}}</div>
+ <svg class="sub" id="ty-tr" style="left:80px;top:{{traco_top}}px;width:900px;height:70px" viewBox="0 0 900 70" preserveAspectRatio="none"><path d="M10 46 C 200 16, 420 12, 640 26 S 860 40, 890 18" fill="none" stroke="currentColor" style="color:var(--dest)" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+</div>
+
+<!-- 6 · SHOWCASE 15.8–19.8 -->
+<div id="sc" class="clip" data-start="15.8" data-duration="4.0" data-track-index="7" style="z-index:20">
+ <div class="sc-bg"></div>
+ <svg class="fita-sc" viewBox="0 0 1080 420"><path id="sc-fita" d="M-40 300 C 200 80, 420 420, 640 220 S 980 60, 1120 160" fill="none" stroke="currentColor" style="color:var(--marca)" stroke-width="22" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity=".55"/></svg>
+ <div class="sc-t an rv" id="sct">{{html:vitrine_titulo}}</div>
+ <div id="trilho">{{html:prods_html}}</div>
+</div>
+
+<!-- 7 · CLOSE 19.27–22.5 -->
+<div id="cl" class="clip" data-start="19.27" data-duration="3.23" data-track-index="8" style="z-index:22">
+ <div class="cl-bg"></div>
+ {{html:volta_html}}
+ <div id="cl-po">{{html:poeira_html}}</div>
+ <div class="cl-logo" id="cl-logo">{{html:logo_close}}</div>
+ <div class="cl-local" id="cl-local">{{local}}</div>
+ <div class="cl-t an rv" id="clt">{{html:cta_titulo}}</div>
+ <div class="infos">{{html:infos_html}}</div>
+ <div class="botao" id="botao"><i>{{html:svg_zap_branco}}</i><span>{{botao}}</span><b class="shine"></b></div>
+ <div class="num" id="num">{{whatsapp}}<small>{{rodape}}</small></div>
+ <i class="onda" id="onda"></i>
+ <svg class="seta" id="seta" viewBox="0 0 90 110"><path d="M8 6 L8 92 L30 72 L46 106 L62 99 L46 66 L76 66 Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+</div>
+
+<div id="assinc" class="clip" data-start="11.0" data-duration="8.2" data-track-index="10" style="z-index:70"><div class="assin" id="assin">{{assin_nome}}<small>{{assin_sub}}</small></div></div>
+<div id="luzc" class="clip" data-start="0" data-duration="22.5" data-track-index="11" style="z-index:80"><div class="luz" id="luz"></div></div>
+<div id="acab" class="clip" data-start="0" data-duration="22.5" data-track-index="12" style="z-index:95"><div class="vinheta"></div><div class="grao"></div></div>
+<div id="saida" class="clip" data-start="21.85" data-duration="0.65" data-track-index="13" style="z-index:97"><div class="preto" id="preto"></div></div>
+<!--WM_HTML-->
+<audio id="trilha" src="sons/mix.wav" data-start="0" data-duration="22.5" data-track-index="40" data-volume="1"></audio>
+</div>
+
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const P = {{js_params}};
+/* curvas do guia: saída rápida = power3.out (1-(1-t)^4) · câmera = smootherstep · avanço além = back.out(1.64) */
+const SM = t => t*t*t*(t*(t*6-15)+10);
+const OUT = "power3.out", PASSA = "back.out(1.64)";
+const F = (s,a,b,t) => tl.fromTo(s,a,Object.assign({immediateRender:false},b),t);
+const S = (s,v) => tl.set(s,v,0);
+
+/* Reveal: cada letra parte 0,64em abaixo, inclinada -98° em X e 9° no plano; volta em 0,4 s; opacidade em 0,13 s */
+function quebra(sel){document.querySelectorAll(sel+" .w").forEach(w=>{w.innerHTML=[...w.textContent].map(c=>'<span class="c">'+(c===" "?"&nbsp;":c)+'</span>').join("")});}
+function rev(sel,t0,passo,porLinha){
+ quebra(sel);
+ const linhas = porLinha ? document.querySelectorAll(sel+" > div") : [document.querySelector(sel)];
+ linhas.forEach((ln,i)=>{const cs=ln.querySelectorAll(".c");if(!cs.length)return;const t=Array.isArray(porLinha)?porLinha[i]:t0;
+  S(cs,{yPercent:64,rotationX:-98,rotation:9,opacity:0,transformOrigin:"50% 90%"});
+  F(cs,{yPercent:64,rotationX:-98,rotation:9},{yPercent:0,rotationX:0,rotation:0,duration:.4,ease:OUT,stagger:passo||.03},t);
+  F(cs,{opacity:0},{opacity:1,duration:.13,ease:"none",stagger:passo||.03},t);});
+}
+function sai(sel,t,d){F(sel,{opacity:1},{opacity:0,y:-30,duration:d||.3,ease:"power2.in"},t);}
+
+/* ---------- 1 · FLIGHT ---------- */
+P.deps.forEach((d,i)=>{const id="#dep"+i, k=1+d.prof*1.1;
+ S(id,{x:d.x-260,y:d.y-325,scale:d.s,rotation:d.r,opacity:0});
+ F(id,{opacity:0},{opacity:1,duration:.35,ease:"none"},.0);
+ F(id,{x:d.x-260,y:d.y-325,scale:d.s},{x:540+(d.x-540)*k-260,y:960+(d.y-960)*k-325,scale:d.s*k,duration:2.4,ease:SM},0);});
+S("#flcard",{rotationY:-14,rotationX:6,scale:.9,y:40});
+F("#flcard",{rotationY:-14,rotationX:6,scale:.9,y:40},{rotationY:0,rotationX:0,scale:1,y:0,duration:1.0,ease:SM},0);
+F("#flcard",{rotationY:0},{rotationY:180,duration:.77,ease:SM},1.2);
+F("#flcard",{scale:1},{scale:2.05,duration:.45,ease:"power2.in"},1.97);
+S("#fita1",{x:-2000,y:2300,rotation:-24}); S("#fita2",{x:-2000,y:2500,rotation:-24});
+F("#fita1",{x:-2000,y:2300},{x:900,y:-400,duration:.85,ease:"power2.inOut"},.8);
+F("#fita2",{x:-2000,y:2500},{x:900,y:-200,duration:.7,ease:"power2.inOut"},.95);
+P.poeira.forEach((p,i)=>{F("#fl-po .po"+i,{y:0,opacity:0},{y:-p.v*2.4,opacity:p.o,duration:2.4,ease:"none"},0);
+ F("#cl-po .po"+i,{y:0,opacity:0},{y:-p.v*3.2,opacity:p.o,duration:3.2,ease:"none"},19.27);});
+
+/* ---------- 2 · SOCIAL ---------- (a origem fica no centro da foto do post: o produto quase não salta) */
+const T0 = 2.3;
+S("#fone",{transformOrigin:"438px 708px",scale:2.07,x:0,y:0,rotationX:0,rotationZ:0});
+S("#feed",{y:0});
+F("#fone",{scale:2.07},{scale:1.26,duration:1.27,ease:SM},2.23);
+F("#feed",{y:0},{y:-1420,duration:.6,ease:SM},3.83);
+F("#fone",{scale:1.26},{scale:1.49,duration:.6,ease:SM},3.83);
+F("#fone",{scale:1.49,rotationX:0,rotationZ:0,y:0},{scale:.76,rotationX:10,rotationZ:-4,y:-40,duration:.87,ease:SM},5.7);
+F("#sombra",{opacity:0},{opacity:1,duration:.6},5.9);
+S("#sombra",{transformOrigin:"438px 708px",scale:.76,x:40,y:10,rotationZ:-4});
+F("#fone",{x:0},{x:-150,duration:.6,ease:SM},6.95);
+F("#sombra",{x:40},{x:-110,duration:.6,ease:SM},6.95);
+S("#cor1, #cor2",{scale:0,opacity:0});
+[["#cor1",3.43],["#cor2",5.2]].forEach(([c,t])=>{
+ F(c,{scale:0,opacity:0},{scale:1,opacity:1,duration:.4,ease:PASSA},t);
+ F(c,{scale:1,opacity:1},{scale:1.25,opacity:0,duration:.3,ease:"power2.in"},t+.6);
+ F(c.replace("cor","post").replace("#","#")+" .acoes svg:first-child path",{fill:"none"},{fill:"#ED4956",stroke:"#ED4956",duration:.12},t+.15);});
+rev("#ch1",2.7,.03); sai("#ch1",3.7,.25);
+F("#ch1",{opacity:0},{opacity:1,duration:.2},2.65);
+rev("#ch2",4.45,.03); sai("#ch2",5.6,.25);
+F("#ch2",{opacity:0},{opacity:1,duration:.2},4.4);
+S("#notif",{y:-180});
+F("#notif",{y:-180,opacity:0},{y:0,opacity:1,duration:.5,ease:PASSA},6.4);
+S("#b1, #b2",{scale:.6,y:40,transformOrigin:"0% 100%"});
+S("#b2",{transformOrigin:"100% 100%"});
+F("#b1",{scale:.6,y:40,opacity:0},{scale:1,y:0,opacity:1,duration:.45,ease:PASSA},7.17);
+F("#b2",{scale:.6,y:40,opacity:0},{scale:1,y:0,opacity:1,duration:.45,ease:PASSA},7.67);
+
+/* ---------- 3 · NOTE ---------- */
+F("#nt-esc",{opacity:0},{opacity:1,duration:.4},8.3);
+S("#cartao",{y:900,rotation:4});
+F("#cartao",{y:900,rotation:4,opacity:0},{y:0,rotation:-2,opacity:1,duration:.6,ease:OUT},8.2);
+const letras=document.querySelectorAll("#bilhete .t"), passo=Math.min(.045,1.0/Math.max(1,letras.length));
+letras.forEach((l,i)=>F(l,{opacity:0},{opacity:1,duration:.01,ease:"none"},8.7+i*passo));
+const fimEscrita = 8.7+letras.length*passo;
+F("#cur",{opacity:0},{opacity:1,duration:.01,repeat:5,yoyo:true,repeatDelay:.14},fimEscrita);
+F("#nt-tr path",{strokeDashoffset:1},{strokeDashoffset:0,duration:.57,ease:OUT},fimEscrita+.1);
+S("#nt-sel",{y:20});
+F("#nt-sel",{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:OUT},fimEscrita+.2);
+S("#mini",{rotation:8,scale:.7});
+F("#mini",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:PASSA},9.9);
+F("#mini",{left:760,top:1180,width:250,height:320,rotation:8,borderWidth:8,borderRadius:16},{left:0,top:0,width:1080,height:1920,rotation:0,borderWidth:0,borderRadius:0,duration:.63,ease:SM},10.37);
+F("#cartao",{scale:1},{scale:.92,opacity:.0,duration:.5,ease:"power2.in"},10.45);
+
+/* ---------- 4 · MAKE ---------- */
+S("#mkv",{scale:1.0,transformOrigin:"50% 45%"});
+F("#mkv",{scale:1.0},{scale:1.12,duration:2.9,ease:"none"},11.0);
+const mkl=document.querySelectorAll(".mk-t > div");
+mkl.forEach((ln,i)=>{const t=[11.25,11.67,12.07][i]||12.07;
+ S(ln,{opacity:0,scale:.6,y:40});
+ F(ln,{opacity:0,scale:.6,y:40},{opacity:1,scale:1,y:0,duration:.42,ease:PASSA},t);});
+F(".mk-t",{scale:1},{scale:1.1,duration:1.6,ease:"none",transformOrigin:"0% 100%"},12.2);
+
+/* ---------- 5 · TYPE ---------- */
+S("#ty",{clipPath:"circle(0% at 50% 55%)"});
+F("#ty",{clipPath:"circle(0% at 50% 55%)"},{clipPath:"circle(75% at 50% 55%)",duration:.5,ease:SM},13.27);
+document.querySelectorAll(".rep").forEach((r,i)=>{const dir=i%2?1:-1;F(r,{x:dir*-120},{x:dir*160,duration:3.15,ease:"none"},13.27);});
+rev("#perg",13.43,.028,[13.43,13.77,14.10]);
+F("#ty-tr path",{strokeDashoffset:1},{strokeDashoffset:0,duration:.57,ease:OUT},14.53);
+F("#perg",{scale:1},{scale:1.05,duration:1.8,ease:"none",transformOrigin:"0% 50%"},14.3);
+
+/* ---------- 6 · SHOWCASE ---------- */
+S("#sc",{clipPath:"inset(50% 0% 50% 0%)"});
+F("#sc",{clipPath:"inset(50% 0% 50% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.6,ease:SM},15.8);
+F("#sc-fita",{strokeDashoffset:1},{strokeDashoffset:0,duration:.8,ease:OUT},16.0);
+rev("#sct",16.05,.03,[16.05,16.3]);
+const ESP=944, X0=240;   /* espaçamento 944 px; o item em foco fica com o centro em x 540 */
+const prods=document.querySelectorAll(".prod"), N=prods.length;
+prods.forEach((p,i)=>S(p,{x:X0+i*ESP,scale:i?.78:1,filter:i?"blur(7px)":"blur(0px)",rotation:i?3:0,transformOrigin:"50% 50%"}));
+S("#trilho",{x:0,y:60,opacity:0});
+F("#trilho",{y:60,opacity:0},{y:0,opacity:1,duration:.5,ease:OUT},16.1);
+const passos=[[16.57,17.20],[17.50,18.13]];
+passos.forEach(([a,b],k)=>{F("#trilho",{x:-k*ESP},{x:-(k+1)*ESP,duration:b-a,ease:SM},a);
+ prods.forEach((p,i)=>{const foco=i===k+1, antes=i===k;
+  if(foco)F(p,{scale:.78,filter:"blur(7px)",rotation:3},{scale:1,filter:"blur(0px)",rotation:0,duration:b-a,ease:SM},a);
+  if(antes)F(p,{scale:1,filter:"blur(0px)",rotation:0},{scale:.78,filter:"blur(7px)",rotation:-3,duration:b-a,ease:SM},a);});});
+/* reunião: as três lado a lado */
+F("#trilho",{x:-2*ESP},{x:0,duration:.7,ease:SM},18.43);
+prods.forEach((p,i)=>{const alvo=[[-30,-5],[300,0],[630,5]][i]||[300,0];
+ F(p,{x:X0+i*ESP,scale:i===2?1:.78,filter:i===2?"blur(0px)":"blur(7px)",rotation:i===2?0:-3},{x:alvo[0]-60,y:60,scale:.62,filter:"blur(0px)",rotation:alvo[1],duration:.7,ease:SM},18.43);});
+F("#sct",{y:0},{y:-30,duration:3.5,ease:"none"},16.0);
+
+/* ---------- 7 · CLOSE ---------- */
+S("#cl",{clipPath:"circle(0% at 50% 60%)"});
+F("#cl",{clipPath:"circle(0% at 50% 60%)"},{clipPath:"circle(80% at 50% 60%)",duration:.55,ease:SM},19.27);
+S("#cl-logo",{scale:.8,y:30});
+F("#cl-logo",{opacity:0,scale:.8,y:30},{opacity:1,scale:1,y:0,duration:.5,ease:PASSA},19.6);
+F("#cl-local",{opacity:0},{opacity:1,duration:.4},19.85);
+rev("#clt",19.8,.028,P.cta_tempos);
+document.querySelectorAll(".info").forEach((n,i)=>{S(n,{x:-40});F(n,{opacity:0,x:-40},{opacity:1,x:0,duration:.35,ease:OUT},20.15+i*.12);});
+S("#botao",{scale:.3});
+F("#botao",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.5,ease:PASSA},20.43);
+F("#botao .shine",{x:-200},{x:1100,duration:.8,ease:"sine.inOut"},20.9);
+S("#num",{y:30});
+F("#num",{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:OUT},20.5);
+S("#seta",{x:1000,y:1500});
+F("#seta",{opacity:0,x:1000,y:1500},{opacity:1,x:640,y:1210,duration:.6,ease:SM},20.7);
+F("#botao",{scale:1},{scale:.94,duration:.08,yoyo:true,repeat:1,ease:"power1.inOut"},21.31);
+F("#seta",{scale:1},{scale:.85,duration:.08,yoyo:true,repeat:1},21.31);
+S("#onda",{x:580,y:1125,scale:.2});
+F("#onda",{opacity:.9,scale:.2},{opacity:0,scale:1.4,duration:.6,ease:OUT},21.33);
+document.querySelectorAll(".volta").forEach((v,i)=>{const a=P.volta[i];S(v,{x:a.x,y:2100,rotation:a.r});
+ F(v,{opacity:0,y:2100},{opacity:1,y:a.y,duration:.8,ease:OUT},20.5+i*.08);
+ F(v,{rotation:a.r},{rotation:a.r+(i%2?2:-2),duration:1.5,ease:"sine.inOut"},21.0);});
+
+/* ---------- acabamento ---------- */
+S("#assin",{xPercent:-50,y:-14});
+F("#assin",{opacity:0,y:-14},{opacity:1,y:0,duration:.5,ease:OUT},11.3);
+F("#assin",{opacity:1},{opacity:0,duration:.25},13.2);
+F("#assin",{opacity:0},{opacity:1,duration:.4},16.6);
+F("#assin",{opacity:1},{opacity:0,duration:.25},18.9);
+S("#luz",{x:-900});
+P.luz.forEach(([t,o])=>{F("#luz",{x:-900,opacity:0},{x:900,opacity:o,duration:.7,ease:"sine.inOut"},t);F("#luz",{opacity:o},{opacity:0,duration:.25},t+.55);});
+F("#preto",{opacity:0},{opacity:1,duration:.65,ease:"power1.in"},21.85);
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
