@@ -107,3 +107,7 @@ O `foto.mjs` gera uma folha com os quadros. O `render.mjs` gera `renders/exemplo
 - [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0): render de HTML para vídeo e modelo 3D do iPhone
 - [GSAP](https://gsap.com) e [three.js](https://threejs.org): animação e 3D
 - Fontes do Google Fonts (SIL Open Font License)
+
+## Licença
+
+[MIT](LICENSE): pode usar, modificar e redistribuir, inclusive comercialmente, mantendo o aviso de copyright. Os itens de terceiros listados em Créditos (modelo do iPhone, GSAP e fontes) seguem as licenças deles.
